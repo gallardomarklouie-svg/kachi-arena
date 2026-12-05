@@ -42,5 +42,6 @@
  "env-pump-reservoir",
  "env-pump-impeller",
  "env-pump-coolant",
- "env-wafer-seams"
+ "env-wafer-seams",
+ "env-cap-vent"
 ]
