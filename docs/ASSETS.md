@@ -156,3 +156,14 @@ Zone floor textures/decals (Astra, alpha decals generated with real transparency
 - 2026-12-05 Loot chest (Tripo, 9 x 70 = 630 credits): installed loot-chest-base (503 KB), -lid (330 KB, re-pivoted to back hinge edge, lid extends +Z), -trim, -trim-rare, -trim-legendary, -core, -core-rare (all in props/ready.json); -core-legendary exporting; -holder generated (Tripo 34cf5f5d), export pending. Running total 1440 credits.
 - 2026-12-05 loot-chest-core-legendary (203 KB) and loot-chest-holder (278 KB) installed; loot chest complete (630 credits). Env parts started; running total 1580.
 - 2026-12-05 Env parts: 6 generated (fan-frame, fan-blades, fan-ledring, heatsink-base, heatsink-fins, ram-board; ids in D:\kachi-tmp\android\env-ids.txt); env-fan-frame installed, fan-blades/ledring installing. Running total 1860 credits.
+- 2026-12-05 (12:10-12:50) Tripo batch, light settings (40/gen, 20 rig). Balance 4,385 at last check (start 8,105, about 3,720 used).
+  - Installed: env wafer-base/shard, pylon-base/ring/orb, webcam-body/lens, rack-ledpanel, pcb-chipglow (Astra concept), pump-base.
+  - env-rack-frame v2: Astra closed-door concept; the old door-open frame is in glb-old.
+  - Installed: parked-car-body v2 (top-view checked) and parked-car-lights.
+  - Installed: shop-counter-counter and world-store body/canopy/pylon/podium-pc.
+  - LC1/LC2: loot-chest-trim-rare/-legendary replaced.
+  - kachi-firewall.glb (1.88 MB, rigged, clips + aliases via D:\kachi-tmp\android\hero.sh).
+  - kachi-defrag: rigged and animated in Tripo (484d5084), but the export was lost when the Tripo session signed out. It is re-exportable at 0 credits.
+  - Pump-reservoir/impeller regenerated light (4537b5b6, 4308988f): export pending.
+  - Hero A-pose concepts for 10 heroes: research/tripo-in/heroes/.
+  - Ids: D:\kachi-tmp\android\q-ids.txt.
