@@ -1,0 +1,21 @@
+{
+ "asset": "env-cap",
+ "note": "Camp-border prop, assembled + animated per part by client/src/render/world/camps.js (instanced). ready mirrors props/ready.json.",
+ "parts": [
+  {
+   "name": "body",
+   "glb": "models/props/env-cap-body.glb",
+   "ready": false,
+   "motion": {}
+  },
+  {
+   "name": "vent",
+   "glb": "models/props/env-cap-vent.glb",
+   "ready": false,
+   "motion": {
+    "blink": 0.8
+   },
+   "note": "glow pulse"
+  }
+ ]
+}

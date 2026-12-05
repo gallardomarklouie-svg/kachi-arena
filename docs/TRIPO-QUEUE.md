@@ -156,3 +156,18 @@ Astra concepts done 5 Dec (`art/tripo-src/vfx/<asset>/<part>.png`); Tripo to
 | V39 | server-rack | sled | art/tripo-src/vfx/server-rack/sled.png (concept ready; upload copy research/tripo-in/vfx-server-rack/sled.png) | vfx-server-rack-sled.glb | ~0.8u | slides out | drone.js fallingRack |
 | V40 | glitch-shuriken | star | art/tripo-src/vfx/glitch-shuriken/star.png (concept ready; upload copy research/tripo-in/vfx-glitch-shuriken/star.png) | vfx-glitch-shuriken-star.glb | ~3.2u wide, thin | spin (code) | Shadow E Glitch Shuriken (vfx/shuriken.js) |
 | V41 | glitch-shuriken | core | art/tripo-src/vfx/glitch-shuriken/core.png (concept ready; upload copy research/tripo-in/vfx-glitch-shuriken/core.png) | vfx-glitch-shuriken-core.glb | ~0.6u | spin with star; glow ring white (tinted in code) | Shadow E Glitch Shuriken (vfx/shuriken.js) |
+
+## Legends of IT boss bodies (5 Dec) - concepts ready
+
+Original cartoon bodies (no real likeness, no yellow/gold). Floating parts already queued above (gpu-drones, loading-crown, rocket, steam-ring, popup, founders-drone). Rig humanoids; Rocket Baron body is in riding pose (rides legend-rocket).
+
+| # | Asset | Part | Concept | GLB | Size | Motion | Used by |
+|---|---|---|---|---|---|---|---|
+| L1 | legends-leather-jacket-gpu-king | body | art/tripo-src/legends/leather-jacket-gpu-king/body.png (concept ready; upload copy research/tripo-in/legends-leather-jacket-gpu-king/body.png) | legends-leather-jacket-gpu-king-body.glb | ~4u tall | rig + anims | legend-leather-jacket-gpu-king |
+| L2 | legends-turtleneck-visionary | body | art/tripo-src/legends/turtleneck-visionary/body.png (concept ready; upload copy research/tripo-in/legends-turtleneck-visionary/body.png) | legends-turtleneck-visionary-body.glb | ~4u tall | rig + anims | legend-turtleneck-visionary |
+| L3 | legends-steam-overlord | body | art/tripo-src/legends/steam-overlord/body.png (concept ready; upload copy research/tripo-in/legends-steam-overlord/body.png) | legends-steam-overlord-body.glb | ~4u tall | rig + anims | legend-steam-overlord |
+| L4 | legends-window-emperor | body | art/tripo-src/legends/window-emperor/body.png (concept ready; upload copy research/tripo-in/legends-window-emperor/body.png) | legends-window-emperor-body.glb | ~4u tall | rig + anims | legend-window-emperor |
+| L5 | legends-rocket-baron | body | art/tripo-src/legends/rocket-baron/body.png (concept ready; upload copy research/tripo-in/legends-rocket-baron/body.png) | legends-rocket-baron-body.glb | ~4u tall | rig + anims | legend-rocket-baron |
+| L6 | legends-penguin-sage | body | art/tripo-src/legends/penguin-sage/body.png (concept ready; upload copy research/tripo-in/legends-penguin-sage/body.png) | legends-penguin-sage-body.glb | ~4u tall | rig + anims | legend-penguin-sage |
+| LC1 | loot-chest-v2 | trim-rare | art/tripo-src/loot-chest-v2/trim-rare.png (concept ready; upload copy research/tripo-in/loot-chest-v2/trim-rare.png) | loot-chest-trim-rare.glb (REPLACES current) | wraps base ~1.0w x 0.8d | static | loot chest rare tier |
+| LC2 | loot-chest-v2 | trim-legendary | art/tripo-src/loot-chest-v2/trim-legendary.png (concept ready; upload copy research/tripo-in/loot-chest-v2/trim-legendary.png) | loot-chest-trim-legendary.glb (REPLACES current) | wraps base ~1.0w x 0.8d | static | loot chest legendary tier |

@@ -1,0 +1,36 @@
+{
+ "asset": "env-pump",
+ "note": "Camp-border prop, assembled + animated per part by client/src/render/world/camps.js (instanced). ready mirrors props/ready.json.",
+ "parts": [
+  {
+   "name": "base",
+   "glb": "models/props/env-pump-base.glb",
+   "ready": false,
+   "motion": {}
+  },
+  {
+   "name": "reservoir",
+   "glb": "models/props/env-pump-reservoir.glb",
+   "ready": false,
+   "motion": {}
+  },
+  {
+   "name": "coolant",
+   "glb": "models/props/env-pump-coolant.glb",
+   "ready": false,
+   "motion": {
+    "blink": 0.9
+   },
+   "note": "glow pulse"
+  },
+  {
+   "name": "impeller",
+   "glb": "models/props/env-pump-impeller.glb",
+   "ready": false,
+   "motion": {
+    "spin": 5
+   },
+   "note": "spin"
+  }
+ ]
+}

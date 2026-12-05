@@ -56,7 +56,10 @@ export function makeChest(tier) {
   lid.add(lidM, lidT, strap, latch); body.add(lid);
   const pb = part(tier, 'base'), pl = part(tier, 'lid'), pt = part(tier, 'trim');
   if (pb) { body.children.filter((c) => c !== lid).forEach((c) => (c.visible = false)); body.add(pb); }
-  if (pt) { [edge, t1, t2, fan].forEach((c) => (c.visible = false)); body.add(pt); }
+  if (pt) {
+    [edge, t1, t2, fan].forEach((c) => (c.visible = false)); body.add(pt);
+    if (tier !== 'common') { const d = new THREE.Box3().setFromObject(pt).getSize(new THREE.Vector3()).z; if (d > 0.01) { pt.scale.z *= 0.84 / d; pt.scale.x *= 1.03; } } // stretch the tier trim to the 0.8 m base depth so it shows on the closed chest's front/back faces
+  }
   if (pl) { lidM.visible = lidT.visible = strap.visible = latch.visible = false; lid.position.z = -0.475; lid.add(pl); } // lid GLB pivoted (pivot.mjs) at its back edge, extends +Z, latch faces the camera
   const glow = new THREE.Mesh(g.glow, m.glow); glow.position.y = 0.03;
   const shadow = new THREE.Mesh(g.shadow, M.shadow); shadow.position.y = 0.02;

@@ -6,6 +6,7 @@
 // All motion is code layered on the mixamo bones AFTER the mixer update (units.js calls lifeTick), using GLB clips where
 // they exist (mage 'cheer', shadow 'defeat_02'). Own group 'lifeG' sits between root and lean so nothing else is touched.
 import * as THREE from 'three';
+import { astraTex } from './astrafx.js';
 import { HEROES } from '@kachi/shared/src/heroes.js';
 import { loadModel, buildRig } from './units.js';
 import { idleShow } from './vfx/idle-show.js';
@@ -218,7 +219,7 @@ export async function showEndPose(container, heroId, res, dbg = null) {
   scene.add(new THREE.HemisphereLight(0xdfe9ff, 0x1a2550, 1.6));
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 6, 5); scene.add(key);
   const rim = new THREE.DirectionalLight(res === 'DEFEAT' ? 0x5070ff : 0xff6070, 2); rim.position.set(-4, 3, -4); scene.add(rim);
-  const disc = new THREE.Mesh(new THREE.CircleGeometry(1.6, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: res === 'DEFEAT' ? 0x2a3a80 : 0xd2283c, transparent: true, opacity: 0.35 }));
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(1.6, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: astraTex('end-disc'), color: res === 'DEFEAT' ? 0x5a7aff : 0xff4a5c, transparent: true, opacity: 0.8, depthWrite: false }));
   scene.add(disc);
   const ev = endView = { canvas, renderer, raf: 0, dead: false };
   const gltf = await loadModel(heroId).catch(() => null);

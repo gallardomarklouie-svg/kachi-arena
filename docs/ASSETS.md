@@ -155,3 +155,4 @@ Zone floor textures/decals (Astra, alpha decals generated with real transparency
 
 - 2026-12-05 Loot chest (Tripo, 9 x 70 = 630 credits): installed loot-chest-base (503 KB), -lid (330 KB, re-pivoted to back hinge edge, lid extends +Z), -trim, -trim-rare, -trim-legendary, -core, -core-rare (all in props/ready.json); -core-legendary exporting; -holder generated (Tripo 34cf5f5d), export pending. Running total 1440 credits.
 - 2026-12-05 loot-chest-core-legendary (203 KB) and loot-chest-holder (278 KB) installed; loot chest complete (630 credits). Env parts started; running total 1580.
+- 2026-12-05 Env parts: 6 generated (fan-frame, fan-blades, fan-ledring, heatsink-base, heatsink-fins, ram-board; ids in D:\kachi-tmp\android\env-ids.txt); env-fan-frame installed, fan-blades/ledring installing. Running total 1860 credits.

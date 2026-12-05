@@ -8,5 +8,9 @@
  "loot-chest-core-rare",
  "loot-chest-core-legendary",
  "loot-chest-holder",
- "env-fan-frame"
+ "env-fan-frame",
+ "env-fan-blades",
+ "env-fan-ledring",
+ "env-heatsink-base",
+ "env-ram-board"
 ]

@@ -60,7 +60,7 @@ Construction set (cones, barriers, containers, crane) is at the top of the Tripo
 | 24 | Shop "need" marker (floating pointer) | shops.js need cones | Cone | 3D floating part | 2 | designed + wired (parts.js / propInto, fallback until GLB) |
 | 25 | NPC idle props (cup, rag, GPU, monitor, screwdriver, hand) | shops.js makeProp | Cylinder/Box/Plane/Sphere/Capsule | 3D prop | 4 | designed + wired (cup, rag/cloth, GPU, monitor, screwdriver; swap when ready). + keyboard, crates, hand designed + wired |
 | 26 | NPC capsule body fallback | shops.js | Capsule + Sphere + Cylinder | fallback only (NPC GLBs exist) | - | fallback |
-| 27 | Legendary ground beam | shops.js legend beam | open Cylinder | 2D beam texture | 2 | queued |
+| 27 | Legendary ground beam | shops.js legend beam | open Cylinder | 2D beam texture | 2 | done (astra-A: fx/astra/beam-column.webp) |
 | 28 | GPU King orbiting drones | legends.js | Box + Torus | 3D floating part | 3 | designed + wired (parts.js / propInto, fallback until GLB) |
 | 29 | Window Emperor loading-ring crown | legends.js | Torus arc | 3D floating part | 3 | designed + wired (parts.js / propInto, fallback until GLB) |
 | 30 | Rocket Baron rocket + flame | legends.js | Cylinder + 2 Cone | 3D floating part | 3 | designed + wired (parts.js / propInto, fallback until GLB) |
@@ -77,15 +77,15 @@ Construction set (cones, barriers, containers, crane) is at the top of the Tripo
 
 | # | Asset | Where | Current look | Category | Priority | Status |
 |---|---|---|---|---|---|---|
-| 37 | Projectile trail cone | actions.js TRAIL_GEO | open Cylinder | 2D trail texture | 1 | queued |
-| 38 | Beam / pillar columns (sheath + core) | actions.js l.363, 526-534; effects.js l.65 | open Cylinders, flat colour | 2D beam texture | 2 | queued |
-| 39 | Dash afterimages | actions.js l.376 | Capsules | 2D sprite | 3 | queued |
-| 40 | Swing arcs | actions.js l.382 | Torus arcs | 2D slash texture | 2 | queued |
-| 41 | Shield dome | actions.js l.393; vfx/statuses.js bubble; android-fx time dome | Sphere + shader | 2D hex-shield texture | 2 | queued |
-| 42 | Shockwave / impact rings | actions.js l.528; effects.js rings; android-fx tick ring | Ring, flat colour | 2D aura ring | 1 | queued |
+| 37 | Projectile trail cone | actions.js TRAIL_GEO | open Cylinder | 2D trail texture | 1 | done (astra-A: fx/astra/trail-streak.webp) |
+| 38 | Beam / pillar columns (sheath + core) | actions.js l.363, 526-534; effects.js l.65 | open Cylinders, flat colour | 2D beam texture | 2 | done (astra-A: effects.js pillar = fx/astra/beam-column.webp; actions beams already Astra shaft/lightning) |
+| 39 | Dash afterimages | actions.js l.376 | Capsules | 2D sprite | 3 | done (already Astra ghost + streak masks; verified astra-A) |
+| 40 | Swing arcs | actions.js l.382 | Torus arcs | 2D slash texture | 2 | done (already Astra twirl masks; verified astra-A) |
+| 41 | Shield dome | actions.js l.393; vfx/statuses.js bubble; android-fx time dome | Sphere + shader | 2D hex-shield texture | 2 | done (already Astra hex-shield; verified astra-A) |
+| 42 | Shockwave / impact rings | actions.js l.528; effects.js rings; android-fx tick ring | Ring, flat colour | 2D aura ring | 1 | done (astra-A: effects.js rings = fx/astra/shockwave.webp; android tick ring already Astra rune-outer) |
 | 43 | Shuriken star + glow disc | vfx/shuriken.js | ShapeGeometry star + Circle | 3D projectile | 2 | queued |
-| 44 | Crater pit + debris | actions.js craterPit / debris | Circle + canvas pit | 2D decal | 2 | queued |
-| 45 | Ground decals: crack, scorch, slash, burn, glyph circle, paste, petals, smoke | actions.js tex() | canvas-drawn | 2D decal/glyph | 1 | queued |
+| 44 | Crater pit + debris | actions.js craterPit / debris | Circle + canvas pit | 2D decal | 2 | done (astra-B: pit = fx/astra/crater-pit.webp; debris points unchanged) |
+| 45 | Ground decals: crack, scorch, slash, burn, glyph circle, paste, petals, smoke | actions.js tex() | canvas-drawn | 2D decal/glyph | 1 | done (astra-B: fx/astra/decal-{crack,scorch,slash,burn,glyph,paste,petals,smoke}.webp via actions.js tex()) |
 
 ## 2D textures: canvas-drawn or generic library
 
@@ -96,11 +96,11 @@ Construction set (cones, barriers, containers, crane) is at the top of the Tripo
 | 48 | Move-click marker (rings, cone, dash texture) | input/controls.js | Ring/Circle/Cone + canvas dash | 2D decal + 3D pointer | 1 | 2D swapped: ground click marker (controls.js hit, effects.js marker) + hover ring; 3D head cone kept |
 | 49 | Rune "?" glyph sprite + countdown ring | runes.js glyphSprite, ringMesh | canvas text + Ring | 2D glyph/aura | 2 | 2D swapped (fx/astra, render/astrafx.js) |
 | 50 | Blob shadow | legends.js blobShadow, drone.js shadow | canvas radial gradient | 2D decal | 4 | keep (neutral shadow, not a visible design) |
-| 51 | Grand-layer hero auras, swings, impacts (b_*.webp, glyph_4x4, flame, smoke, vortex, ring...) | vfx/system.js TEX, vfx/grand.js | generic library masks (MonsterOrchard + Brackeys CC0) | 2D aura/trail/impact | 1 | queued (replace set by set) |
-| 52 | Element emblems emblem_*.webp | vfx/grand.js | generic library | 2D glyph | 2 | queued |
-| 53 | Lightning strip, light shaft, cracks (frost/lava/rift) | vfx/system.js | generic library | 2D decal/beam | 2 | queued |
-| 54 | Name plates, shop tags, text sprites, damage text | units.js, shops.js tag, legends.js textSprite, actions.js l.516 | canvas text | live text (keep; plate art queued) | 4 | queued (plate frames only) |
-| 55 | Death end-screen disc | life.js l.221 | Circle | 2D aura | 5 | queued |
+| 51 | Grand-layer hero auras, swings, impacts (b_*.webp, glyph_4x4, flame, smoke, vortex, ring...) | vfx/system.js TEX, vfx/grand.js | generic library masks (MonsterOrchard + Brackeys CC0) | 2D aura/trail/impact | 1 | done (already Astra: system.js ASTRA_TEX maps every b_*/flame/smoke/vortex/ring key to fx/astra/*.webp) |
+| 52 | Element emblems emblem_*.webp | vfx/grand.js | generic library | 2D glyph | 2 | done (already Astra: fx/astra/volt + em-*.webp) |
+| 53 | Lightning strip, light shaft, cracks (frost/lava/rift) | vfx/system.js | generic library | 2D decal/beam | 2 | done (already Astra: fx/astra/lightning, shaft, *-cracks/fissures.webp) |
+| 54 | Name plates, shop tags, text sprites, damage text | units.js, shops.js tag, legends.js textSprite, actions.js l.516 | canvas text | live text (keep; plate art queued) | 4 | done (astra-B: shop/ground-item tag frame = fx/astra/tag-plate.webp; hp-plate + banners already Astra; text stays live) |
+| 55 | Death end-screen disc | life.js l.221 | Circle | 2D aura | 5 | done (astra-B: fx/astra/end-disc.webp, team-tinted) |
 
 ## Loading rule (no 404s)
 

@@ -1,6 +1,7 @@
 // Shop NPCs (shared/src/shops.js) + dropped items on the ground (snapshot `ground`). Simple low-poly vendors with
 // name tags and a floating shop sign; ground items glow (legendary = larger pulsing crimson/violet beacon). No yellow/gold.
 import * as THREE from 'three';
+import { astraTex } from './astrafx.js';
 import { assemble, loadSpec, partReady } from './parts.js';
 import { blobShadow } from './legends.js';
 import { SHOPS } from '@kachi/shared/src/shops.js';
@@ -17,13 +18,16 @@ let logoMat = null; // official PC Worth logo, applied as a chest decal (never A
 const logo = () => (logoMat ??= new THREE.MeshBasicMaterial({ map: new THREE.TextureLoader().load('/brand/logo_pc_worth_v2.png'), transparent: true, depthWrite: false }));
 
 const TEAM = { A: 0xd7262e, B: 0x2f5bd6, null: 0x8a4dff };
+const PLATE = Object.assign(new Image(), { src: '/fx/astra/tag-plate.webp' });
 function tag(lines, w = 512, h = 128) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
-  g.fillStyle = 'rgba(8,14,34,0.82)'; g.beginPath(); g.roundRect(4, 4, w - 8, h - 8, 22); g.fill();
-  g.strokeStyle = '#3fd6ff'; g.lineWidth = 4; g.stroke();
-  g.textAlign = 'center'; g.fillStyle = '#ffffff'; g.font = '900 44px Montserrat, Arial, sans-serif'; g.fillText(lines[0], w / 2, 56);
-  g.fillStyle = '#9fdcff'; g.font = '700 32px Montserrat, Arial, sans-serif'; g.fillText(lines[1] || '', w / 2, 100);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const draw = () => { g.clearRect(0, 0, w, h);
+    if (PLATE.complete && PLATE.naturalWidth) g.drawImage(PLATE, 0, 0, w, h); // Astra nameplate frame (fx/astra/tag-plate.webp)
+    else { g.fillStyle = 'rgba(8,14,34,0.82)'; g.beginPath(); g.roundRect(4, 4, w - 8, h - 8, 22); g.fill(); g.strokeStyle = '#3fd6ff'; g.lineWidth = 4; g.stroke(); }
+  g.textAlign = 'center'; g.fillStyle = '#ffffff'; g.font = '900 44px Montserrat, Arial, sans-serif'; g.fillText(lines[0], w / 2, 56);
+  g.fillStyle = '#9fdcff'; g.font = '700 32px Montserrat, Arial, sans-serif'; g.fillText(lines[1] || '', w / 2, 100); t.needsUpdate = true; };
+  draw(); if (!PLATE.complete) PLATE.addEventListener('load', draw, { once: true });
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); sp.scale.set(3.2, 0.8, 1); return sp;
 }
 function cartIcon() {
@@ -200,7 +204,7 @@ export class ShopWorld {
       let o = this.items.get(it.gid);
       if (!o) {
         const legend = !!it.legend, c = makeChest(chestTier(it)), g = c.g;
-        if (legend) { const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.35, 8, 12, 1, true), new THREE.MeshBasicMaterial({ color: 0xff2346, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false })); beam.position.y = 4; g.add(beam); }
+        if (legend) { const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.35, 8, 12, 1, true), new THREE.MeshBasicMaterial({ map: astraTex('beam-column'), color: 0xff2346, transparent: true, opacity: 0.8, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })); beam.position.y = 4; g.add(beam); }
         const label = tag([ITEMS[it.item]?.name || it.item, legend ? 'LEGENDARY · right-click to pick up' : it.rarity ? `${it.rarity.toUpperCase()} BOSS COMPONENT · right-click` : 'right-click to pick up'], 512, 128); label.scale.set(3, 0.75, 1); label.position.y = 1.9 / g.scale.x; c.label = label; g.add(label);
         this.scene.add(g); o = c; this.items.set(it.gid, o);
       }

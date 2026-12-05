@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { astraDecal } from './astrafx.js';
+import { astraDecal, astraTex } from './astrafx.js';
 import { VfxSystem, preloadVfx } from './vfx/system.js';
 import { playFx } from './vfx/recipes.js';
 import './vfx/android-fx.js';
@@ -52,18 +52,16 @@ export class Effects {
       o.geometry.attributes.position.needsUpdate = true;
       o.material.opacity = 1 - k;
     });
-    const ring = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.5, 32), new THREE.MeshBasicMaterial({ color, transparent: true, side: THREE.DoubleSide }));
-    ring.rotation.x = -Math.PI / 2;
+    const ring = astraDecal('shockwave', 1, color); // Astra circuit shockwave ring
     ring.position.set(x, 0.1, z);
     this.add(ring, 0.5, (o, k) => { o.scale.setScalar(1 + k * radius * 2); o.material.opacity = 1 - k; });
   }
   shock(x, z, r, color) { // ground ring that expands to the AoE radius
-    const ring = new THREE.Mesh(new THREE.RingGeometry(0.85, 1, 48), new THREE.MeshBasicMaterial({ color, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
-    ring.rotation.x = -Math.PI / 2; ring.position.set(x, 0.12, z);
+    const ring = astraDecal('shockwave', 2, color); ring.position.set(x, 0.12, z);
     this.add(ring, 0.7, (o, k) => { o.scale.setScalar(0.3 + k * r); o.material.opacity = 0.9 * (1 - k); });
   }
   pillar(x, z, color, w) { // vertical light column (heal / teleport / boss events)
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.5, w * 0.7, 8, 16, 1, true), new THREE.MeshBasicMaterial({ color, transparent: true, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.5, w * 0.7, 8, 16, 1, true), new THREE.MeshBasicMaterial({ map: astraTex('beam-column'), color, transparent: true, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
     m.position.set(x, 4, z);
     this.add(m, 0.8, (o, k) => { o.material.opacity = 0.7 * (1 - k); o.scale.x = o.scale.z = 1 - k * 0.6; });
   }

@@ -164,6 +164,7 @@ export class CreepVisual {
       const H = kind === 'blue-screen-titan' ? 6.5 : (KIND_H[this.def.id] ?? HEIGHT[this.def.size] ?? 3);
       model.scale.setScalar(H / h);
       model.position.y = -box.min.y * (H / h);
+      if (kind === 'popup-swarm') model.rotation.x = -Math.PI / 6; // tilt the window back ~30 deg so the top-down camera sees its face
       model.traverse((o) => { if (o.isMesh) { o.castShadow = true; if (o.material) o.material.envMapIntensity = 1.2; } });
       const holder = new THREE.Group(); holder.add(model);
       const rim = rimLight(kind === 'overclock-dragon' || kind === 'ransomware-hydra' ? 0xff3d45 : 0x3fd6ff, 6, H * 2.5); // pooled (render/lightpool.js): no light-count shader recompiles

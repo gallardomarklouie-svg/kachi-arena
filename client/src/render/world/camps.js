@@ -46,23 +46,23 @@ const merged = (list) => mergeGeometries(list.map(([g, x = 0, y = 0, z = 0, rx =
 const bladeGeo = () => { const s = new G.Shape(); for (let i = 0; i < 7; i++) { const a = i * Math.PI * 2 / 7; s.moveTo(0, 0); s.absarc(0, 0, 0.42, a, a + 0.55, false); s.lineTo(0, 0); } const g = new G.ShapeGeometry(s); g.rotateX(-Math.PI / 2); return g; };
 const PROPS = {
   fan: { tilt: 0.25, parts: {
-    frame: { geo: () => merged([[box(1, 0.12, 0.1), 0, 0, 0.45], [box(1, 0.12, 0.1), 0, 0, -0.45], [box(0.1, 0.12, 1), 0.45, 0, 0], [box(0.1, 0.12, 1), -0.45, 0, 0]]), mat: 'gun', pos: [0, 0.1, 0], size: 1 },
-    blades: { geo: bladeGeo, mat: 'smoke', pos: [0, 0.13, 0], size: 0.85, anim: { spin: 9 } },
-    ledring: { geo: () => { const g = new G.TorusGeometry(0.44, 0.025, 4, 28); g.rotateX(Math.PI / 2); return g; }, mat: 'glow', pos: [0, 0.17, 0], size: 0.9, glow: 1, anim: { blink: 1.2 } } } },
+    frame: { geo: () => merged([[box(1, 0.12, 0.1), 0, 0, 0.45], [box(1, 0.12, 0.1), 0, 0, -0.45], [box(0.1, 0.12, 1), 0.45, 0, 0], [box(0.1, 0.12, 1), -0.45, 0, 0]]), mat: 'gun', pos: [0, 0.1, 0], flat: 1, size: 1 },
+    blades: { geo: bladeGeo, mat: 'smoke', pos: [0, 0.12, 0], flat: 1, size: 0.85, anim: { spin: 9 } },
+    ledring: { geo: () => { const g = new G.TorusGeometry(0.44, 0.025, 4, 28); g.rotateX(Math.PI / 2); return g; }, mat: 'glow', pos: [0, 0.2, 0], flat: 1, size: 0.9, glow: 1, anim: { blink: 1.2 } } } },
   heatsink: { parts: {
     base: { geo: () => merged([[box(0.8, 0.12, 0.8)], [cyl(0.05, 0.05, 0.5, 6), -0.2, 0.3, 0], [cyl(0.05, 0.05, 0.5, 6), 0.2, 0.3, 0]]), mat: 'steel', pos: [0, 0.06, 0], size: 0.8 },
     fins: { geo: () => merged(Array.from({ length: 7 }, (_, i) => [box(0.75, 0.025, 0.6), 0, i * 0.08, 0])), mat: 'gun', pos: [0, 0.3, 0], size: 0.75 } } },
-  ram: { tilt: 0.5, parts: {
-    board: { geo: () => box(1.3, 0.05, 0.32), mat: 'pcb', pos: [0, 0.05, 0], size: 1.3 },
-    heatspreader: { geo: () => merged([[box(1.2, 0.06, 0.3), 0, 0.05, 0], [box(1.2, 0.12, 0.04), 0, 0.08, 0.14]]), mat: 'navy', pos: [0, 0.06, 0], size: 1.2 },
-    ledbar: { geo: () => box(1.15, 0.04, 0.05), mat: 'glow', pos: [0, 0.16, 0.14], size: 1.15, glow: 1, anim: { blink: 2.5, glitch: 1 } } } },
+  ram: { tilt: 0.3, parts: { // DIMM stuck upright in the floor (Tripo parts are modelled standing)
+    board: { geo: () => box(1.3, 0.32, 0.05), mat: 'pcb', pos: [0, 0.16, 0], size: 1.3 },
+    heatspreader: { geo: () => merged([[box(1.2, 0.28, 0.04), 0, 0, 0.045], [box(1.2, 0.28, 0.04), 0, 0, -0.045]]), mat: 'navy', pos: [0, 0.2, 0], size: 1.2 },
+    ledbar: { geo: () => box(1.15, 0.04, 0.08), mat: 'glow', pos: [0, 0.37, 0], size: 1.15, glow: 1, anim: { blink: 2.5, glitch: 1 } } } },
   cable: { parts: {
-    coil: { geo: () => merged([0, 1, 2].map((i) => { const g = new G.TorusGeometry(0.42 - i * 0.03, 0.06, 6, 24); g.rotateX(Math.PI / 2); return [g, 0, i * 0.1, 0]; })), mat: 'dark', pos: [0, 0.06, 0], size: 0.95 },
+    coil: { geo: () => merged([0, 1, 2].map((i) => { const g = new G.TorusGeometry(0.42 - i * 0.03, 0.06, 6, 24); g.rotateX(Math.PI / 2); return [g, 0, i * 0.1, 0]; })), mat: 'dark', pos: [0, 0.06, 0], flat: 1, size: 0.95 },
     plug: { geo: () => merged([[box(0.16, 0.12, 0.28), 0, 0, 0.14], [cyl(0.035, 0.035, 0.35, 6), 0, 0, -0.15, Math.PI / 2]]), mat: 'gun', pos: [0.45, 0.1, 0.1], size: 0.6, anim: { sway: 0.35 } } } },
   pcb: { tilt: 0.3, parts: {
-    board: { geo: () => merged([[box(1.1, 0.06, 0.8)], [box(0.35, 0.06, 0.3), 0.5, 0.01, 0.4, 0, 0.5, 0.15]]), mat: 'pcb', pos: [0, 0.05, 0], size: 1.2 },
-    chip: { geo: () => box(0.34, 0.07, 0.34), mat: 'steel', pos: [0, 0.45, 0], size: 0.34, anim: { bob: 0.12, spin: 0.6 } },
-    chipglow: { geo: () => box(0.38, 0.02, 0.38), mat: 'glow', pos: [0, 0.41, 0], size: 0.38, glow: 0.8, anim: { bob: 0.12, spin: 0.6, blink: 1.6 } } } },
+    board: { geo: () => merged([[box(1.1, 0.06, 0.8)], [box(0.35, 0.06, 0.3), 0.5, 0.01, 0.4, 0, 0.5, 0.15]]), mat: 'pcb', pos: [0, 0.05, 0], flat: 1, size: 1.2 },
+    chip: { geo: () => box(0.34, 0.07, 0.34), mat: 'steel', pos: [0, 0.45, 0], flat: 1, size: 0.34, anim: { bob: 0.12, spin: 0.6 } },
+    chipglow: { geo: () => box(0.38, 0.02, 0.38), mat: 'glow', pos: [0, 0.41, 0], flat: 1, size: 0.38, glow: 0.8, anim: { bob: 0.12, spin: 0.6, blink: 1.6 } } } },
   cap: { parts: {
     body: { geo: () => merged([[cyl(0.16, 0.16, 0.6, 12), 0, 0.3, 0], [cyl(0.17, 0.16, 0.06, 12), 0, 0.62, 0], [cyl(0.12, 0.12, 0.45, 10), 0.35, 0.22, 0.1]]), mat: 'navy', pos: [0, 0, 0], size: 0.75 },
     vent: { geo: () => cyl(0.12, 0.12, 0.02, 10), mat: 'glow', pos: [0, 0.66, 0], size: 0.24, glow: 0.6, anim: { blink: 0.8 } } } },
@@ -78,12 +78,12 @@ const PROPS = {
     coolant: { geo: () => cyl(0.18, 0.18, 0.6, 12), mat: 'glow', pos: [0, 0.58, 0], size: 0.6, glow: 0.55, anim: { blink: 0.9 } },
     impeller: { geo: () => merged([0, 1, 2, 3].map((i) => [box(0.38, 0.02, 0.06), 0, 0, 0, 0, i * Math.PI / 4])), mat: 'glow', pos: [0, 1.1, 0], size: 0.38, glow: 0.7, anim: { spin: 5 } } } },
   wafer: { parts: {
-    base: { geo: () => cyl(0.75, 0.8, 0.1, 20), mat: 'obsidian', pos: [0, 0.05, 0], size: 1.6 },
-    seams: { geo: () => merged([0, 1, 2].map((i) => [box(1.3, 0.02, 0.05), 0, 0, 0, 0, i * 1.05])), mat: 'glow', pos: [0, 0.11, 0], size: 1.3, glow: 0.8, anim: { blink: 0.6 } },
+    base: { geo: () => cyl(0.75, 0.8, 0.1, 20), mat: 'obsidian', pos: [0, 0.05, 0], flat: 1, size: 1.6 },
+    seams: { geo: () => merged([0, 1, 2].map((i) => [box(1.3, 0.02, 0.05), 0, 0, 0, 0, i * 1.05])), mat: 'glow', pos: [0, 0.11, 0], flat: 1, size: 1.3, glow: 0.8, anim: { blink: 0.6 } },
     shard: { geo: () => new G.OctahedronGeometry(0.28).scale(0.7, 1.6, 0.7), mat: 'glow', pos: [0, 1.0, 0], size: 0.9, glow: 1, anim: { bob: 0.2, spin: 0.9 } } } },
   pylon: { parts: {
     base: { geo: () => merged([[cyl(0.45, 0.55, 0.35, 6), 0, 0.17, 0], [cyl(0.2, 0.3, 0.6, 6), 0, 0.6, 0]]), mat: 'gun', pos: [0, 0, 0], size: 0.95 },
-    ring: { geo: () => { const g = new G.TorusGeometry(0.5, 0.035, 4, 24); g.rotateX(Math.PI / 2); return g; }, mat: 'glow', pos: [0, 1.35, 0], size: 1.05, glow: 1, anim: { bob: 0.1, spin: 1.5, tiltSpin: 1 } },
+    ring: { geo: () => { const g = new G.TorusGeometry(0.5, 0.035, 4, 24); g.rotateX(Math.PI / 2); return g; }, mat: 'glow', pos: [0, 1.35, 0], flat: 1, size: 1.05, glow: 1, anim: { bob: 0.1, spin: 1.5, tiltSpin: 1 } },
     orb: { geo: () => new G.IcosahedronGeometry(0.2, 1), mat: 'glow', pos: [0, 1.35, 0], size: 0.4, glow: 1, anim: { bob: 0.14, blink: 1.4 } } } },
 };
 export const ENV_PROP_PARTS = Object.fromEntries(Object.entries(PROPS).map(([k, p]) => [k, Object.keys(p.parts)]));
@@ -205,14 +205,27 @@ function tryGlb(im) {
     g.scene.traverse((o) => { if (o.isMesh) { const ge = o.geometry.clone().applyMatrix4(o.matrixWorld); for (const a of Object.keys(ge.attributes)) if (!['position', 'normal', 'uv'].includes(a)) ge.deleteAttribute(a); geos.push(ge); mats.push(Array.isArray(o.material) ? o.material[0] : o.material); } });
     if (!geos.length) return;
     const geo = mergeGeometries(geos, true); if (!geo) return;
+    if (part.flat) layFlat(geo); if (part.rot) geo.applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...part.rot)));
     geo.computeBoundingBox(); const b = geo.boundingBox, sz = new THREE.Vector3(); b.getSize(sz); const c = new THREE.Vector3(); b.getCenter(c);
     geo.translate(-c.x, -c.y, -c.z); const k = part.size / (Math.max(sz.x, sz.y, sz.z) || 1);
     im.userData.fit = new THREE.Matrix4().makeScale(k, k, k);
-    if (part.glow) for (const m of mats) { m.emissive?.set(0xffffff); if (m.emissiveIntensity !== undefined) m.emissiveIntensity = 1.2; }
-    else im.instanceColor = null; // keep the GLB's own colours on solid parts
-    im.geometry.dispose(); im.geometry = geo; im.material = mats.length > 1 ? mats : mats[0];
+    if (!part.glow) im.instanceColor = null; // keep the GLB's own colours on solid parts
+    im.geometry.dispose(); im.geometry = geo; im.material = part.glow ? MAT.glow : mats.length > 1 ? mats : mats[0]; // glow parts: Tripo shape, zone accent colour, per-instance pulse/blink
+    if (part.glow) geo.clearGroups();
     place(im, 0);
   }, undefined, () => {}));
+}
+
+// Tripo bakes the concept's 3/4 tilt into some parts: rotate (about X, then Z) so the thinnest side points up.
+function layFlat(geo) {
+  const p = geo.attributes.position, step = Math.max(1, (p.count / 400) | 0), v = [];
+  for (let i = 0; i < p.count; i += step) v.push([p.getX(i), p.getY(i), p.getZ(i)]);
+  const ext = (ax, az) => { const cx = Math.cos(ax), sx = Math.sin(ax), cz = Math.cos(az), sz = Math.sin(az); let lo = 1e9, hi = -1e9;
+    for (const [x, y, z] of v) { const y1 = y * cx - z * sx, yy = x * sz + y1 * cz; if (yy < lo) lo = yy; if (yy > hi) hi = yy; } return hi - lo; };
+  let best = [0, 0, ext(0, 0)];
+  for (let ax = -90; ax <= 90; ax += 3) for (let az = -90; az <= 90; az += 3) { const e = ext(ax * Math.PI / 180, az * Math.PI / 180); if (e < best[2]) best = [ax, az, e]; }
+  const [bx, bz] = best; for (let ax = bx - 3; ax <= bx + 3; ax += 0.5) for (let az = bz - 3; az <= bz + 3; az += 0.5) { const e = ext(ax * Math.PI / 180, az * Math.PI / 180); if (e < best[2]) best = [ax, az, e]; }
+  geo.rotateX(best[0] * Math.PI / 180); geo.rotateZ(best[1] * Math.PI / 180);
 }
 
 // ---- ambient particles (one Points per kind, animated in the vertex shader) ----

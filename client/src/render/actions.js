@@ -7,6 +7,7 @@ import { clipHitFrac } from './units.js';
 import { fallingRack } from './vfx/drone.js';
 import { assemble } from './parts.js';
 import { getTex } from './vfx/system.js';
+import { astraTex } from './astrafx.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 
 // Skill action sequencer (docs/SKILL-ACTIONS.md). Driven by the server 'windup' fx (heroId, slot, x/z, tx/tz,
@@ -102,8 +103,10 @@ const AWAKEN = { clip: 'cast', speed: 1, motion: 'float', vfx: ['awaken-pillar',
 
 // ---------- decal textures (canvas, generated once) ----------
 const TEX = {};
+const ASTRA_DECALS = new Set(['crack', 'scorch', 'smoke', 'slash', 'burn', 'glyph', 'paste', 'petals']); // Astra RGBA decals (fx/astra/decal-*.webp); canvas below = fallback for unknown types
 function tex(type) {
   if (TEX[type]) return TEX[type];
+  if (ASTRA_DECALS.has(type)) return (TEX[type] = astraTex('decal-' + type));
   const c = document.createElement('canvas'); c.width = c.height = 256;
   const g = c.getContext('2d'), m = 128, rnd = mulberry(type.length * 97);
   g.lineCap = 'round';
@@ -145,8 +148,9 @@ function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = 
 
 const ADD = THREE.AdditiveBlending;
 let pitTex = null;
-function craterPit() { // dark centre with charred radial fissures
+function craterPit() { // Astra crater pit (fx/astra/crater-pit.webp)
   if (pitTex) return pitTex;
+  return (pitTex = astraTex('crater-pit'));
   const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
   const rg = g.createRadialGradient(64, 64, 0, 64, 64, 64); rg.addColorStop(0, 'rgba(4,3,3,1)'); rg.addColorStop(0.7, 'rgba(20,16,14,0.95)'); rg.addColorStop(1, 'rgba(60,52,46,0.6)');
   g.fillStyle = rg; g.fillRect(0, 0, 128, 128); g.strokeStyle = 'rgba(150,25,12,0.6)'; g.lineWidth = 2;
@@ -400,7 +404,7 @@ export class Actions {
     const len = Math.hypot(x1 - x0, z1 - z0) || 0.01, life = Math.max(0.08, len / speed);
     const head = new THREE.Mesh(new THREE.SphereGeometry(size, 10, 8), new THREE.MeshBasicMaterial({ color, transparent: true, blending: ADD, depthWrite: false }));
     size = Math.max(size, 0.3) * 1.3; // readable from the RTS camera
-    const trail = new THREE.Mesh(TRAIL_GEO, new THREE.MeshBasicMaterial({ color: trailColor, transparent: true, opacity: 0.7, blending: ADD, depthWrite: false })); trail.frustumCulled = false;
+    const trail = new THREE.Mesh(TRAIL_GEO, new THREE.MeshBasicMaterial({ map: astraTex('trail-streak'), color: trailColor, transparent: true, opacity: 0.7, blending: ADD, depthWrite: false })); trail.frustumCulled = false;
     const glow = new THREE.Mesh(new THREE.SphereGeometry(size * 2.2, 10, 8), new THREE.MeshBasicMaterial({ color: trailColor, transparent: true, opacity: 0.35, blending: ADD, depthWrite: false })); head.add(glow);
     const g = new THREE.Group(); g.add(head, trail);
     const y1 = 1.2, cv = fromId != null && this.units.views.get(fromId), tier = tierOf(cv?.lvl || 1);
@@ -445,7 +449,7 @@ export class Actions {
     const head = new THREE.Mesh(new THREE.SphereGeometry(size, 10, 8), new THREE.MeshBasicMaterial({ color, transparent: true, blending: ADD, depthWrite: false }));
     const gs = Math.max(size, 0.3) * 1.3;
     head.add(new THREE.Mesh(new THREE.SphereGeometry(gs * 2.2, 10, 8), new THREE.MeshBasicMaterial({ color: trailColor, transparent: true, opacity: 0.35, blending: ADD, depthWrite: false })));
-    const trail = new THREE.Mesh(TRAIL_GEO, new THREE.MeshBasicMaterial({ color: trailColor, transparent: true, opacity: 0.7, blending: ADD, depthWrite: false })); trail.frustumCulled = false;
+    const trail = new THREE.Mesh(TRAIL_GEO, new THREE.MeshBasicMaterial({ map: astraTex('trail-streak'), color: trailColor, transparent: true, opacity: 0.7, blending: ADD, depthWrite: false })); trail.frustumCulled = false;
     const g = new THREE.Group(); g.add(head, trail); head.position.copy(pos); this.scene.add(g);
     const body = assemble('vfx-data-projectile'); body.scale.setScalar(gs); body.position.copy(pos); g.add(body); // Astra/Tripo data packet (parts; empty until the GLBs land)
     head.visible = false; // the textured head (grand.projHead) replaces the plain spheres; the ribbon trail stays

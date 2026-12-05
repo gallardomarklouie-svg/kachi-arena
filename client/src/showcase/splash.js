@@ -1,5 +1,5 @@
 // Live2D-style animated splash: cut-out art on a subdivided plane, deformed in the vertex shader.
-// Mask (white = hair/cloth) drives sway; geometry moves with its UVs so cut-out edges never tear.
+// Sway weight = procedural fallback (outer + lower silhouette); geometry moves with its UVs so cut-out edges never tear.
 import * as THREE from 'three';
 
 const tl = new THREE.TextureLoader();
@@ -54,7 +54,7 @@ void main(){
 
 export async function buildSplash(id, c1, c2) {
   const f = id.replace(/^kachi-/, "");
-  const [map, mask] = await Promise.all([loadTex(`/brand/splash/${f}.png`), loadTex(`/brand/splash/${f}-mask.png`)]);
+  const map = await loadTex(`/brand/splash/${f}.png`), mask = null; // sway uses the built-in fallback; the PNG's own alpha is the cut-out
   if (!map) return null;
   map.colorSpace = THREE.SRGBColorSpace; map.premultiplyAlpha = true; map.anisotropy = 4; map.needsUpdate = true;
   const img = map.image, aspect = img.width / img.height;
