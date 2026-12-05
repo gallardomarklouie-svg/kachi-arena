@@ -74,9 +74,9 @@ const PROPS = {
     ledpanel: { geo: () => merged([0, 1, 2, 3].map((i) => [box(0.7, 0.04, 0.02), 0, 0.25 + i * 0.22, 0])), mat: 'glow', pos: [0, 0.75, 0.58], size: 0.8, glow: 1, anim: { blink: 3.3, glitch: 1 } } } },
   pump: { parts: {
     base: { geo: () => box(0.7, 0.25, 0.7), mat: 'white', pos: [0, 0.16, 0], size: 0.7 },
-    reservoir: { geo: () => cyl(0.22, 0.22, 0.8, 16), mat: 'glass', pos: [0, 0.65, 0], size: 0.8 },
-    coolant: { geo: () => cyl(0.18, 0.18, 0.6, 12), mat: 'glow', pos: [0, 0.58, 0], size: 0.6, glow: 0.55, anim: { blink: 0.9 } },
-    impeller: { geo: () => merged([0, 1, 2, 3].map((i) => [box(0.38, 0.02, 0.06), 0, 0, 0, 0, i * Math.PI / 4])), mat: 'glow', pos: [0, 1.1, 0], size: 0.38, glow: 0.7, anim: { spin: 5 } } } },
+    reservoir: { geo: () => cyl(0.22, 0.22, 0.8, 16), mat: 'glass', pos: [0, 0.71, 0], size: 0.8 },
+    coolant: { geo: () => cyl(0.18, 0.18, 0.6, 12), mat: 'glow', pos: [0, 0.71, 0], size: 0.38, glow: 0.55, anim: { blink: 0.9 } },
+    impeller: { geo: () => merged([0, 1, 2, 3].map((i) => [box(0.38, 0.02, 0.06), 0, 0, 0, 0, i * Math.PI / 4])), mat: 'glow', pos: [0, 1.16, 0], flat: 1, size: 0.38, glow: 0.7, anim: { spin: 5 } } } },
   wafer: { parts: {
     base: { geo: () => cyl(0.75, 0.8, 0.1, 20), mat: 'obsidian', pos: [0, 0.05, 0], flat: 1, size: 1.6 },
     seams: { geo: () => merged([0, 1, 2].map((i) => [box(1.3, 0.02, 0.05), 0, 0, 0, 0, i * 1.05])), mat: 'glow', pos: [0, 0.11, 0], flat: 1, size: 1.3, glow: 0.8, anim: { blink: 0.6 } },

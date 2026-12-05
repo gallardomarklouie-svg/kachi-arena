@@ -11,13 +11,13 @@
   {
    "name": "reservoir",
    "glb": "models/props/env-pump-reservoir.glb",
-   "ready": false,
+   "ready": true,
    "motion": {}
   },
   {
    "name": "coolant",
    "glb": "models/props/env-pump-coolant.glb",
-   "ready": false,
+   "ready": true,
    "motion": {
     "blink": 0.9
    },
@@ -26,7 +26,7 @@
   {
    "name": "impeller",
    "glb": "models/props/env-pump-impeller.glb",
-   "ready": false,
+   "ready": true,
    "motion": {
     "spin": 5
    },

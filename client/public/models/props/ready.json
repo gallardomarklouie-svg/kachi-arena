@@ -38,5 +38,9 @@
  "world-store-pylon",
  "world-store-podium-pc",
  "env-pcb-chipglow",
- "env-pump-base"
+ "env-pump-base",
+ "env-pump-reservoir",
+ "env-pump-impeller",
+ "env-pump-coolant",
+ "env-wafer-seams"
 ]

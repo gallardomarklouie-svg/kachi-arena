@@ -11,7 +11,7 @@
   {
    "name": "seams",
    "glb": "models/props/env-wafer-seams.glb",
-   "ready": false,
+   "ready": true,
    "motion": {
     "blink": 0.6
    },

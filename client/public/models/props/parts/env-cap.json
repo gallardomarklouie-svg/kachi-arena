@@ -11,7 +11,7 @@
   {
    "name": "vent",
    "glb": "models/props/env-cap-vent.glb",
-   "ready": false,
+   "ready": true,
    "motion": {
     "blink": 0.8
    },
