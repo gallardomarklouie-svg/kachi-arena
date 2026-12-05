@@ -2,12 +2,93 @@
  "asset": "vfx-tower-drop",
  "replaces": "Sysadmin R Forced Restart: PC tower dropped from the sky, shatters into parts on impact (newheroes.js towerDrop)",
  "parts": [
-  { "name": "shell", "concept": "shell.png", "glb": "models/props/vfx-tower-drop-shell.glb", "offset": [0, 0, 0], "height": 2.6, "motion": {} },
-  { "name": "glass", "concept": "glass.png", "glb": "models/props/vfx-tower-drop-glass.glb", "offset": [0.75, 0.2, 0], "height": 2.2, "motion": {} },
-  { "name": "board", "concept": "board.png", "glb": "models/props/vfx-tower-drop-board.glb", "offset": [-0.2, 0.9, 0], "height": 1.4, "motion": {} },
-  { "name": "gpu", "concept": "gpu.png", "glb": "models/props/vfx-tower-drop-gpu.glb", "offset": [0, 0.8, 0.2], "height": 0.5, "motion": {} },
-  { "name": "psu", "concept": "psu.png", "glb": "models/props/vfx-tower-drop-psu.glb", "offset": [0, 0.1, 0], "height": 0.6, "motion": {} },
-  { "name": "fan", "concept": "fan.png", "glb": "models/props/vfx-tower-drop-fan.glb", "offset": [0, 1.9, -0.5], "height": 0.6, "motion": { "spin": 12 } },
-  { "name": "ram", "concept": "ram.png", "glb": "models/props/vfx-tower-drop-ram.glb", "offset": [-0.1, 1.6, 0.2], "height": 0.15, "motion": {} }
+  {
+   "name": "shell",
+   "concept": "shell.png",
+   "glb": "models/props/vfx-tower-drop-shell.glb",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "height": 2.6,
+   "motion": {},
+   "ready": true
+  },
+  {
+   "name": "glass",
+   "concept": "glass.png",
+   "glb": "models/props/vfx-tower-drop-glass.glb",
+   "offset": [
+    0.6,
+    0.2,
+    0
+   ],
+   "height": 2.2,
+   "motion": {},
+   "ready": true
+  },
+  {
+   "name": "board",
+   "concept": "board.png",
+   "glb": "models/props/vfx-tower-drop-board.glb",
+   "offset": [
+    -0.2,
+    0.9,
+    0
+   ],
+   "height": 1.4,
+   "motion": {}
+  },
+  {
+   "name": "gpu",
+   "concept": "gpu.png",
+   "glb": "models/props/vfx-tower-drop-gpu.glb",
+   "offset": [
+    0,
+    0.8,
+    0.2
+   ],
+   "height": 0.5,
+   "motion": {}
+  },
+  {
+   "name": "psu",
+   "concept": "psu.png",
+   "glb": "models/props/vfx-tower-drop-psu.glb",
+   "offset": [
+    0,
+    0.1,
+    0
+   ],
+   "height": 0.6,
+   "motion": {}
+  },
+  {
+   "name": "fan",
+   "concept": "fan.png",
+   "glb": "models/props/vfx-tower-drop-fan.glb",
+   "offset": [
+    0,
+    1.9,
+    -0.5
+   ],
+   "height": 0.6,
+   "motion": {
+    "spin": 12
+   }
+  },
+  {
+   "name": "ram",
+   "concept": "ram.png",
+   "glb": "models/props/vfx-tower-drop-ram.glb",
+   "offset": [
+    -0.1,
+    1.6,
+    0.2
+   ],
+   "height": 0.15,
+   "motion": {}
+  }
  ]
 }
