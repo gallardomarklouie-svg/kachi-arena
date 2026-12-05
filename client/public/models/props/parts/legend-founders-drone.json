@@ -18,7 +18,8 @@
      0.15,
      1.1
     ]
-   }
+   },
+   "ready": true
   },
   {
    "name": "rotor",
@@ -32,7 +33,8 @@
    "height": 0.15,
    "motion": {
     "spin": 25
-   }
+   },
+   "ready": true
   }
  ]
 }

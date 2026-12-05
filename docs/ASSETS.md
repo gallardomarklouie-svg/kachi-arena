@@ -167,3 +167,10 @@ Zone floor textures/decals (Astra, alpha decals generated with real transparency
   - Pump-reservoir/impeller regenerated light (4537b5b6, 4308988f): export pending.
   - Hero A-pose concepts for 10 heroes: research/tripo-in/heroes/.
   - Ids: D:\kachi-tmp\android\q-ids.txt.
+- 2026-12-05/06 Tripo batch 2 (light 40/gen, legends PBR 50k at 45/gen, rig 20). Balance 4,385 -> 2,175 (about 2,210 used). Ids: D:\kachi-tmp\android\q-ids.txt; installs: D:\kachi-tmp\android\progress.log.
+  - kachi-defrag re-exported and installed (hero.sh, 0 credits).
+  - Env: pump-reservoir, pump-impeller, pump-coolant, wafer-seams, cap-vent.
+  - Heroes rigged + 7 presets + aliases: kachi-clipboard, cloud, dronemaster, kitsune, overclocker, rewind, rgb (rigged twice, +20), sysadmin.
+  - VFX V13-V41: tower-drop shell/glass/board/gpu/psu/fan/ram, firewall-wall brick/flame, defrag-block block/platter, cloud-orb core/ring, overclocker-vent heatsink/fan, rewind-clock dial/hour-hand/minute-hand, clipboard-frame frame/clip, kitsune-foxfire lantern/flame, recon-drone body/rotor/eye, server-rack frame/sled, glitch-shuriken star/core.
+  - Legends (PBR, 50k): founders-drone body/rotor, gpu-drones drone/fan, loading-crown crown, rocket rocket/flame, steam-ring ring, popup window/close.
+  - Tripo generate defaults set back to light (PBR off, 20k, 2K, Ultra off).

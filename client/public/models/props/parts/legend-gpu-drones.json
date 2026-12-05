@@ -19,7 +19,8 @@
      0.15,
      1.2
     ]
-   }
+   },
+   "ready": true
   },
   {
    "name": "fan",
@@ -33,7 +34,8 @@
    "height": 0.1,
    "motion": {
     "spin": 20
-   }
+   },
+   "ready": true
   }
  ]
 }

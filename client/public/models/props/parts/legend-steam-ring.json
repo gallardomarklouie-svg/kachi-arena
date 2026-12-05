@@ -15,7 +15,8 @@
    "height": 0.8,
    "motion": {
     "spin": 1
-   }
+   },
+   "ready": true
   }
  ]
 }
