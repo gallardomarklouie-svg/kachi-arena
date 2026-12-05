@@ -1,0 +1,11 @@
+import frames as fr, os
+from concurrent.futures import ThreadPoolExecutor
+SHEET=os.path.join(fr.ROOT,'..','characters','root-admin','sheet.png')
+DESC=("THE ROOT ADMIN, an ORIGINAL tech-villain mastermind: tall slender figure, sleek angular mask shaped like a cracked black monitor / server faceplate with a thin glowing red-violet visor slit and faint scan lines, no visible face; a long high-collared coat woven from black cables and circuit-trace fabric with thin red and violet glowing traces, segmented armoured gloves, floating holographic command-console panels of red/violet abstract code glyphs (no readable letters) around his hands. Palette: black, gunmetal, deep navy, error-red, violet. NOT a hood, NOT a green cloak, NOT an iron mask, does not resemble any existing villain or real person.")
+def j(s,f,refs,d): return fr.job((s,f,9,refs,d))
+print(j('../characters/root-admin','sheet',[],f"CHARACTER REFERENCE SHEET, 16:9 1920x1080, plain dark navy background, flat light: {DESC} TOP ROW: full-body turnaround FRONT, 3/4, SIDE, BACK. BOTTOM ROW: three poses: typing on floating holo consoles; raising one hand to summon a code circle; close-up of the mask glowing. No text or labels."))
+X=[('sh02','a0-admin',[SHEET],f"Backlit silhouette shot: {DESC} He stands on top of the tallest server tower of a PC-hardware megacity at night, seen mostly in black silhouette against the glowing city, only the mask's red-violet visor glow and his floating holographic consoles visible; he raises one hand and a gigantic circular summoning ring of red-violet code glyphs (abstract symbols, no letters) opens in the sky above the city, with glowing data tethers dropping from his fingers into it. Low angle, ominous."),
+   ('sh09','e-admin',[SHEET],f"Extreme close-up in darkness: the mask of {DESC} fills most of the frame in deep shadow, only the cracked monitor-faceplate mask's red-violet visor slit glowing brighter, reflections of the battle in the glass; in the foreground his armoured glove slowly closes into a fist, glowing data tethers tightening. Menacing, mysterious, never fully revealed.")]
+with ThreadPoolExecutor(2) as ex:
+  for r in ex.map(lambda x:j(*x),X): print(r)
+print('ALLDONE')

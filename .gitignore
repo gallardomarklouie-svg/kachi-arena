@@ -1,0 +1,11 @@
+updates/*
+!updates/README.txt
+node_modules/
+**/node_modules/
+client/dist/
+desktop/app/
+*.log
+.env
+.env.*
+# third-party game study / reference material: keep private
+research/

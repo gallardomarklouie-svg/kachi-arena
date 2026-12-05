@@ -1,0 +1,16 @@
+Use your image generation tool. You are designing CONCEPT IMAGES for Tripo image-to-3D, for skill objects in "PC WORTH: KACHI ARENA", an original top-down hero arena game with a PC-hardware / IT theme. Each image shows ONE single isolated part (the game recombines parts in code so they can float or spin separately), in a clean 3/4 front view, centred, whole object visible with margin, on a plain flat light-grey background, no shadow on the floor, no text, no letters, no numbers, no logos. Stylised hand-painted game-asset look with clean readable shapes, chunky silhouettes. Glow parts are modelled white/neutral (the game tints them per hero). Use real PC parts where they fit. NEVER use yellow or gold anywhere. Original designs only, do not copy any other game. Create each sub-folder if missing and save each file at the exact relative path given (1024x1024 PNG). Do not edit any other files. Files:
+1. firewall-wall/brick.png: one chunky firewall brick block, dark red-crimson metal brick with a cyan hexagon grille vent on its front face and small rivets.
+2. firewall-wall/flame.png: one stylised flame tongue sculpted as a solid shape (for a glowing emissive mesh), neutral white, flat base.
+3. defrag-block/block.png: one cube data block like a solid-state memory chip: dark crimson casing with a bright white edge bevel and a small square pin grid on top.
+4. defrag-block/platter.png: one hard-disk platter disc, chrome-white with concentric tracks and a hub spindle in the centre, thin and flat.
+5. cloud-orb/core.png: a round glowing orb core, neutral white, with faint circuit lines on its surface.
+6. cloud-orb/ring.png: a flat torus ring made of soft stylised cloud puffs, neutral white.
+7. overclocker-vent/heatsink.png: a block of vertical aluminium heatsink fins with two copper-free silver heat pipes, dark grey with red-hot glowing fin tips.
+8. overclocker-vent/fan.png: a single round PC cooling fan, black frame, seven translucent blades, flat for spinning.
+9. rewind-clock/dial.png: a flat round clock dial ring, dark blue metal bezel with twelve raised tick marks and gear teeth on the outside rim, hollow centre, no numbers.
+10. rewind-clock/hour-hand.png: one short thick clock hand, cyan-white, with a round pivot hole at its base.
+11. rewind-clock/minute-hand.png: one long thin clock hand, cyan-white, with a round pivot hole at its base.
+12. clipboard-frame/frame.png: one flat square paste frame, violet translucent panel with a bright white border and four square corner handles.
+13. clipboard-frame/clip.png: one clipboard spring clip, dark violet metal, chunky.
+14. kitsune-foxfire/lantern.png: one small floating paper-lantern core shaped like a rounded flame, red with thin circuit lines, glowing inside.
+15. kitsune-foxfire/flame.png: one curling fox-fire flame shell sculpted as a solid shape, neutral white, its tip curling like a fox tail.

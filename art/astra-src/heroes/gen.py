@@ -1,0 +1,96 @@
+import os
+COMMON = ('Use your image generation tool. You are designing 2D VFX TEXTURE MASKS for "PC WORTH: KACHI ARENA", an original top-down hero arena game with a PC-hardware / IT theme. '
+ 'The attached image is the hero splash art for {name}: use it only to understand the hero theme and shapes, do not copy it. '
+ 'The game TINTS every mask with the hero colour in code and draws it with additive blending, so every texture must be: PURE WHITE and light-grey luminance only (greyscale, no colour at all, never yellow or gold), '
+ 'on a TRUE TRANSPARENT background (native RGBA alpha generated with transparency, not a black, white or checkerboard background), bright white core fading through soft grey glow to fully transparent edges, nothing touching the image border, centred. '
+ 'Square 1024x1024 PNG unless stated. Crisp-but-glowing stylised game-VFX look, readable from a high top-down camera. Original designs only: do not copy effects from any other game, no text, no letters, no numbers, no logos, no faces. '
+ 'Save each file into the current folder with the exact file name given, then reopen each one and verify it is RGBA with alpha 0 at all four corners; if a file is not transparent, regenerate it (never cut or remove the background yourself with scripts). Do not edit any other files. '
+ 'Hero theme: {theme}. Files:\n')
+H = {
+ 'firewall': ('Firewall', 'a network-security tank: firewall brick walls, hexagon packet filters, blocked-packet shields, burning data',
+   ['sig.png: the hero signature ground inscription seen flat from above: a round seal of two concentric rings, between them a band of small brick-wall segments and tiny padlock-free hexagon filter cells, centre a bold hexagon shield emblem made of stacked brick courses. Symmetric, clean line weight.',
+    'aura.png: a flat top-down ring aura: a hexagon made of glowing brick-wall segments with small flame tongues licking inward from every edge.',
+    'impact.png: a front-view impact burst: a hexagon shield flash shattering into brick-shaped fragments flying outward.',
+    'trail.png: a dash trail streak pointing RIGHT (1024x512): a bright leading edge followed by a fading band of brick courses and hexagon cells.',
+    'mark.png: a ground aftermath mark from above: a scorched hexagon burn with brick-pattern cracks fading out.',
+    'wall.png: a long horizontal firewall strip (1024x512): a low row of glowing brick blocks with tall stylised flames rising from the top edge, flames fade to transparent at the top.']),
+ 'defrag': ('Defrag', 'a disk defragmenter bruiser: drive platters, sorted data blocks sliding into place, spinning disk sectors',
+   ['sig.png: the hero signature ground inscription from above: a round hard-disk platter seal with concentric track rings, a spindle hub in the centre and a grid of small square data blocks arranged in sorted sector wedges.',
+    'aura.png: a flat top-down spinning aura: concentric disk track rings with a sweeping read-arm arc and blocks trailing along the tracks.',
+    'impact.png: a front-view impact: a square burst where data blocks slam together into a tight grid and flash outward.',
+    'trail.png: a trail streak pointing RIGHT (1024x512): a column of square blocks sliding right in neat rows, fading behind.',
+    'mark.png: a ground aftermath mark from above: a cracked circular sector pattern like a broken platter with square block fragments.',
+    'blocks.png: a flat top-down grid of 4x4 square data blocks with gaps, some blocks brighter, like a defragmentation map.']),
+ 'cloud': ('Cloud', 'a cloud-computing support mage: soft cloud puffs, uploading data streams, server nodes linked in the sky',
+   ['sig.png: the hero signature ground inscription from above: a round seal whose rim is a ring of soft cloud puffs, inside a network of node dots linked by lines, centre an upward-arrow upload glyph shape made of light (no text).',
+    'aura.png: a flat top-down aura ring of soft rolling cloud wisps with small node dots orbiting.',
+    'impact.png: a front-view impact: a soft round cloud burst with thin light rays and tiny node sparks.',
+    'trail.png: a tether/stream streak pointing RIGHT (1024x512): a flowing data stream of dots and dashes inside a soft cloud ribbon.',
+    'mark.png: a ground aftermath mark from above: a faint round cloud shadow ring with scattered node dots.',
+    'orb.png: a front-view round glowing cloud orb: a bright sphere core wrapped by a soft cloud ring.']),
+ 'kitsune': ('Kitsune', 'a fox-spirit assassin mage with fox-fire: wispy spirit flames, fox tails, paper charms with circuit lines',
+   ['sig.png: the hero signature ground inscription from above: a round seal made of nine curling fox-tail flame shapes swirling around a centre, with thin circuit traces in the gaps, centre a stylised fox head silhouette outline seen from the front with a calm closed mouth.',
+    'aura.png: a flat top-down aura: a ring of small spirit fox-fire flames, each flame curling like a fox tail.',
+    'impact.png: a front-view impact: a burst of fox-fire flames curling outward from a bright centre.',
+    'trail.png: a projectile streak pointing RIGHT (1024x512): a fox-fire orb head with a long curling spirit-flame tail like a fox tail.',
+    'mark.png: a ground aftermath mark from above: wispy curling spirit flame marks fading in a circle.',
+    'foxfire.png: a single front-view fox-fire flame: a teardrop spirit flame whose tip curls like a fox tail, bright core.',
+    'fox.png: fox-form aura seen from the front: a soft glowing outline of a running fox spirit made of flowing flame wisps, no facial detail.']),
+ 'overclocker': ('Overclocker', 'an overclocking fighter: heat, heatsink fins, CPU core voltage, speed lines, cooling frost when vented',
+   ['sig.png: the hero signature ground inscription from above: a round seal like a CPU socket: a square chip outline with pins on all four sides inside a ring of speedometer tick marks, a needle-shaped arrow swept to the max.',
+    'aura.png: a flat top-down aura: a ring of heatsink fin shapes radiating outward with heat-shimmer wisps rising off them.',
+    'impact.png: a front-view impact: an explosive heat burst with sharp spark rays and small square chip fragments.',
+    'trail.png: a speed trail pointing RIGHT (1024x512): long thin parallel speed lines with heat wisps, bright leading head.',
+    'mark.png: a ground aftermath mark from above: a molten heat burn with radiating heatsink-fin shaped scorch lines.',
+    'vent.png: a front-view heat vent blast: a column of heat haze and steam jets bursting UP from a slotted vent grille at the bottom.']),
+ 'rewind': ('Rewind', 'a time-rewind assassin: clock faces, ticking hands, backward spirals, save points, VHS rewind arrows',
+   ['sig.png: the hero signature ground inscription from above: a round clock-dial seal with twelve tick marks, two clock hands, an inner counter-clockwise spiral arrow, small gear teeth on the rim (no numbers).',
+    'aura.png: a flat top-down aura: a ring of tick marks with a sweeping second-hand arc and afterimage echoes.',
+    'impact.png: a front-view impact: a burst of curved counter-clockwise arcs snapping inward to a bright centre point.',
+    'trail.png: a trail streak pointing RIGHT (1024x512): a row of fading afterimage chevrons pointing LEFT (rewind) along a thin line.',
+    'mark.png: a ground aftermath mark from above: a faint clock-dial imprint with a spiral fading.',
+    'clock.png: a clean front-view clock face ring with tick marks and two separate hands, glowing, no numbers.']),
+ 'rgb': ('RGB', 'an RGB lighting marksman: LED strips, light prisms, colour-cycle rings, spotlight beams',
+   ['sig.png: the hero signature ground inscription from above: a round seal of three overlapping rings (like colour channel circles) with a triangular prism in the centre and LED dot rows on the outer rim.',
+    'aura.png: a flat top-down aura: a ring of LED strip segments with alternating bright and dim dots, softly glowing.',
+    'impact.png: a front-view impact: a prism burst, a bright point splitting into three fanned light beams with small LED dots.',
+    'trail.png: a projectile streak pointing RIGHT (1024x512): a sharp light beam with three thin parallel channel lines and dot trail.',
+    'mark.png: a ground aftermath mark from above: a spotlight pool circle with a soft bright edge and a faint LED-dot rim.',
+    'prism.png: a front-view glowing triangular prism shape with light beams entering one side and fanning out the other.']),
+ 'sysadmin': ('Sysadmin', 'a system-administrator mage: terminal command prompts, server racks, restart and power symbols, permission locks',
+   ['sig.png: the hero signature ground inscription from above: a round seal with a ring of command-prompt chevron arrows and cursor bars, an inner ring of server rack slot lines, centre a power-button symbol (circle with vertical line).',
+    'aura.png: a flat top-down aura: a ring of blinking cursor blocks and chevron arrows rotating.',
+    'impact.png: a front-view impact: a power-button symbol flash bursting into square pixels and thin scanlines.',
+    'trail.png: a command bolt streak pointing RIGHT (1024x512): a chevron arrow head followed by a dashed scanline trail.',
+    'mark.png: a ground aftermath mark from above: a rebooting ring made of progress segments, partially filled, fading out.',
+    'restart.png: a front-view circular restart arrow (circle arrow) made of light with small square pixels peeling off it.']),
+ 'clipboard': ('Clipboard', 'a copy-paste support/trickster: clipboard boards, dashed selection frames, cursor arrows, duplicated ghost copies',
+   ['sig.png: the hero signature ground inscription from above: a round seal with a ring of dashed selection marquee lines, two overlapping square frames offset like a copy icon in the centre, small corner handles on the frames.',
+    'aura.png: a flat top-down aura: a square dashed selection marquee with small corner handles, slightly glowing.',
+    'impact.png: a front-view impact: a square paste flash, a frame snapping into place with straight light rays from its corners.',
+    'trail.png: a trail streak pointing RIGHT (1024x512): a row of fading duplicated square frames (copies) leading to a bright frame.',
+    'mark.png: a ground aftermath mark from above: a dashed square outline with corner handles fading out.',
+    'frame.png: a front-view paste frame: a clean square frame with a clip-shaped tab on top and corner handles, glowing.']),
+ 'dronemaster': ('Dronemaster', 'a drone-commander marksman: quadcopter drones, targeting reticles, radar sweeps, bombing runs',
+   ['sig.png: the hero signature ground inscription from above: a round radar seal with a sweeping radar wedge, range rings, four small quadcopter silhouettes on the rim (top-down: four rotor circles), centre a targeting crosshair.',
+    'aura.png: a flat top-down aura: a radar range ring with a rotating sweep wedge and blip dots.',
+    'impact.png: a front-view impact: a compact bomb blast with a crosshair-shaped flash and square shrapnel.',
+    'trail.png: a laser streak pointing RIGHT (1024x512): a thin bright laser line with small rotor-spark dots along it.',
+    'mark.png: a ground aftermath mark from above: a target lock reticle stamp with four corner brackets and blast scorch.',
+    'reticle.png: a flat top-down target reticle: a ring with four inward brackets and a centre dot.']),
+}
+for k, (name, theme, files) in H.items():
+    os.makedirs(k, exist_ok=True)
+    with open(os.path.join(k, 'prompt.txt'), 'w', encoding='utf-8') as f:
+        f.write(COMMON.format(name=name, theme=theme) + '\n'.join(f'{i+1}. {x}' for i, x in enumerate(files)) + '\n')
+os.makedirs('statuses', exist_ok=True)
+st = ['taunt.png: TAUNT status icon: a hexagon shield shape with a sharp exclamation-like spike pointing down out of it (abstract shape, not a letter), aggressive.',
+ 'tether.png: TETHER status ground ring from above: a thin ring with a chain of linked cloud-node dots around it.',
+ 'link.png: LINK status ground seal from above: two interlocking rings joined by a data cable with plug ends.',
+ 'glitch.png: GLITCH status icon: a square screen shape broken into horizontally shifted slices and blocky pixel noise.',
+ 'overheat.png: OVERHEAT status ground mark from above: a ring of heatsink fins glowing with heat wisps toward the centre.',
+ 'savepoint.png: SAVE POINT status icon: a floppy-disk-like square shape with a circular counter-clockwise arrow around it.',
+ 'fragmented.png: FRAGMENTED status icon: a square block split into scattered smaller square pieces with gaps.',
+ 'phase.png: PHASE status ground mark from above: a ring of LED dots with three bright arcs (colour-channel phases).']
+with open('statuses/prompt.txt', 'w', encoding='utf-8') as f:
+    f.write(COMMON.format(name='the roster', theme='status-effect icons, each must be readable at a small size, bold simple silhouette').replace('The attached image is the hero splash art for the roster: use it only to understand the hero theme and shapes, do not copy it. ', '') + '\n'.join(f'{i+1}. {x}' for i, x in enumerate(st)) + '\n')

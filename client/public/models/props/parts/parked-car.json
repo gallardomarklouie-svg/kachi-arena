@@ -1,0 +1,31 @@
+{
+ "asset": "parked-car",
+ "priority": 9,
+ "replaces": "city.js cars (4 Box)",
+ "parts": [
+  {
+   "name": "body",
+   "concept": "body.png",
+   "glb": "models/props/parked-car-body.glb",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.5,
+   "motion": {}
+  },
+  {
+   "name": "lights",
+   "concept": "lights.png",
+   "glb": "models/props/parked-car-lights.glb",
+   "offset": [
+    0,
+    0.75,
+    0
+   ],
+   "height": 0.2,
+   "motion": {}
+  }
+ ]
+}

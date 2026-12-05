@@ -1,0 +1,9 @@
+services:
+  kachi-arena:
+    build: .
+    image: kachi-arena:latest
+    restart: unless-stopped
+    ports:
+      - "7350:7350"
+    environment:
+      PORT: "7350"

@@ -1,0 +1,32 @@
+{
+ "asset": "vfx-clipboard-frame",
+ "replaces": "Clipboard R swap / paste passive: paste frame + clip snapping down",
+ "parts": [
+  {
+   "name": "frame",
+   "concept": "frame.png",
+   "glb": "models/props/vfx-clipboard-frame-frame.glb",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "height": 1.6,
+   "motion": {},
+   "ready": false
+  },
+  {
+   "name": "clip",
+   "concept": "clip.png",
+   "glb": "models/props/vfx-clipboard-frame-clip.glb",
+   "offset": [
+    0,
+    0.85,
+    0
+   ],
+   "height": 0.3,
+   "motion": {},
+   "ready": false
+  }
+ ]
+}

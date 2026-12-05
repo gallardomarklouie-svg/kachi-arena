@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Server settings</title>
+<body style="font:14px Montserrat,sans-serif;background:#111;color:#eee;padding:20px">
+<h3>Game server</h3>
+<p>WebSocket URL of the Kachi Arena server, e.g. ws://192.168.1.10:7350 or wss://arena.example.com</p>
+<input id="u" style="width:100%;padding:8px" value="">
+<p><button id="s">Save &amp; reconnect</button></p>
+<script>
+document.getElementById('u').value = window.KACHI_SERVER || '';
+document.getElementById('s').onclick = () => window.kachiDesktop.save(document.getElementById('u').value.trim());
+</script></body>

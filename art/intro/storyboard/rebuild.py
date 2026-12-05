@@ -1,0 +1,21 @@
+import frames as fr, os
+from concurrent.futures import ThreadPoolExecutor
+C=os.path.join(fr.ROOT,'..','characters')
+FEU=os.path.join(C,'feudal','sheet.png'); H=fr.hero
+CORE=("CORE-OS, the city's benevolent guardian system: a swarm of thousands of tiny white hexagonal nanodrones with cyan light cores, forming soft cyan-white holographic interface rings and a calm glowing white-cyan core sphere; clean, elegant, protective. Colours: white, cyan, soft crimson accents only. No red-violet (that is the villain).")
+BLADE=("the upgraded HARD-LIGHT KATANA: a modular tech katana rebuilt from the old blade's fragments - segmented white and navy armoured spine with small cooling vents, a glowing cyan circuit core running down the centre, a translucent hard-light cutting edge of white-red plasma, a plasma channel glowing along the fuller, a compact tech guard with cyan rings. No gold, no yellow.")
+def j(s,f,refs,d): return fr.job((s,f,9,refs,d))
+W1=[('../characters/core-os','sheet',[],f"VISUAL IDENTITY SHEET, 16:9 1920x1080, dark navy background: {CORE} Show: the nanodrone swarm, a close-up of one hexagonal nanodrone, the holographic interface rings, the guardian core sphere, and the swarm forming a protective shape. No text or labels."),
+    ('../characters/feudal-weapons','sheet',[H('feudal')],f"WEAPON REFERENCE SHEET, 16:9 1920x1080, dark navy background, flat light, two weapons side by side, each shown in full length plus a detail close-up: LEFT = Kachi Feudal's CLASSIC katana exactly as in the reference image. RIGHT = {BLADE} No text or labels."),
+    ('sh07','d-shatter',['sh07/c-end',FEU,fr.mon('blue-screen-titan')],"Same battle as the first reference, a moment later: the Blue Screen Titan's giant armoured fist smashes down onto Kachi Feudal's katana as she blocks; the classic steel blade SNAPS in half, glittering steel fragments and sparks exploding outward in slow motion, Kachi knocked back mid-air, eyes wide but mouth closed, holding the broken hilt. Impact flash, shockwave rings."),
+    ('sh08r','a-catch',[FEU],f"Close-up, slow motion: the broken steel katana fragments tumbling in mid-air are caught by {CORE} - streams of tiny cyan-lit nanodrones swirl around each fragment and hold them suspended in a ring of soft cyan holographic interface light; Kachi Feudal in the soft-focus background reaching out her hand, closed-mouth determined smile. Dark battlefield behind."),
+   ]
+W2=[('sh08r','b-assemble',['sh08r/a-catch',os.path.join(C,'feudal-weapons','sheet.png')],f"Same scene as the first reference, ORBIT camera 90 degrees around: the fragments and new tech parts orbit and lock together piece by piece, guided by nanodrone streams, forming {BLADE} - half-assembled: spine segments clicking into place, cooling vents opening, the cyan circuit core lighting up, energy ramping up in bright cyan-white rings."),
+    ('sh08r','c-complete',['sh08r/a-catch',os.path.join(C,'feudal-weapons','sheet.png'),FEU],f"Same scene as the first reference, ORBIT camera 180 degrees around: Kachi Feudal grips the finished {BLADE} as it ignites, the hard-light plasma edge flaring to full brightness, nanodrones dispersing in a cyan-white halo around her, her ponytail lifting in the energy wind, closed-mouth confident smile. Heroic low angle."),
+    ('sh09r','a-windup',[FEU,os.path.join(C,'feudal-weapons','sheet.png'),fr.mon('blue-screen-titan')],f"Low-angle tracking shot: Kachi Feudal launches upward toward the Blue Screen Titan, the new {BLADE} drawn back for a huge strike, a trail of hard-light afterimages and cyan plasma behind her, the Titan's fist coming at her from the right. Speed lines, debris."),
+   ]
+W3=[('sh09r','b-impact',['sh09r/a-windup',os.path.join(C,'feudal-weapons','sheet.png')],"Same action as the first reference, impact frame: Kachi Feudal's new hard-light katana cuts straight through the Titan's giant forearm in a blinding white-red plasma crescent with circuit-pattern energy petals, armour plates splitting apart, the severed segment spinning away, a ring of cyan nanodrone sparks around her. Bright impact flash, frozen debris. Closed-mouth smile.")]
+for W in (W1,W2,W3):
+  with ThreadPoolExecutor(8) as ex:
+    for r in ex.map(lambda x:j(*x),W): print(r,flush=True)
+print('ALLDONE')
