@@ -19,10 +19,11 @@ function shareMat(m) { // one material per (name, colour, map) across all parts 
   if (!mats.has(key)) mats.set(key, m);
   return mats.get(key);
 }
-function loadPart(url, height, center = false) {
-  const key = url + (center ? '#c' : '');
+function loadPart(url, height, center = false, rot = null) { // rot: [x,y,z] radians, re-orients a part Tripo modelled facing the wrong way (e.g. a front-facing rotor that spins flat)
+  const key = url + (center ? '#c' : '') + (rot ? '#r' + rot.join(',') : '');
   if (!glbs.has(key)) glbs.set(key, Promise.resolve(true).then(() => (new Promise((res) => loader.load('/' + url, (g) => {
-    const s = g.scene, b = new THREE.Box3().setFromObject(s), k = height / ((b.max.y - b.min.y) || 1);
+    const s = g.scene; if (rot) { s.rotation.set(rot[0], rot[1], rot[2]); s.updateMatrixWorld(true); }
+    const b = new THREE.Box3().setFromObject(s), k = height / ((b.max.y - b.min.y) || 1);
     s.scale.setScalar(k); s.position.set(-(b.min.x + b.max.x) / 2 * k, (center ? -(b.min.y + b.max.y) / 2 : -b.min.y) * k, -(b.min.z + b.max.z) / 2 * k); // bottom-centre pivot (centre for spinZ / bobbing parts)
     s.traverse((o) => { if (o.isMesh) { o.material = Array.isArray(o.material) ? o.material.map(shareMat) : shareMat(o.material); o.castShadow = true; o.geometry.userData.shared = true; for (const m of [].concat(o.material)) m.userData.shared = true; } }); // cached + cloned across instances: disposeTree must skip
     const w = new THREE.Group(); w.add(s); res(w);
@@ -49,7 +50,7 @@ export function assemble(asset, fallback = {}, { tint } = {}) { // tint: per-ins
       const holder = new THREE.Group(); holder.name = p.name; holder.position.fromArray(p.offset || [0, 0, 0]);
       holder.userData.base = holder.position.y; root.add(holder); root.parts[p.name] = holder;
       const fb = fallback[p.name]?.(); if (fb) holder.add(fb);
-      if (p.glb && p.ready) loadPart(p.glb, p.height || 1, isCenter(p)).then((src) => { if (src) { if (fb) holder.remove(fb); const c = src.clone(true); if (tint) tintTree(c, tint); holder.add(c); } });
+      if (p.glb && p.ready) loadPart(p.glb, p.height || 1, isCenter(p), p.rot).then((src) => { if (src) { if (fb) holder.remove(fb); const c = src.clone(true); if (tint) tintTree(c, tint); holder.add(c); } });
       if (p.motion && Object.keys(p.motion).length) anim.push([holder, p.motion]);
     }
     root.dispatchEvent?.({ type: 'assembled' });
@@ -73,7 +74,7 @@ export async function warmUp(assets) {
   const out = [];
   for (const a of assets) {
     const spec = await loadSpec(a);
-    await Promise.all((spec?.parts || []).map((p) => (p.glb && p.ready ? loadPart(p.glb, p.height || 1, isCenter(p)) : null)));
+    await Promise.all((spec?.parts || []).map((p) => (p.glb && p.ready ? loadPart(p.glb, p.height || 1, isCenter(p), p.rot) : null)));
     out.push(assemble(a));
   }
   return out;
