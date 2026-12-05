@@ -71,10 +71,11 @@
    "offset": [
     0,
     0.1,
-    0
+    -0.5
    ],
    "height": 0.6,
-   "motion": {}
+   "motion": {},
+   "ready": true
   },
   {
    "name": "fan",
@@ -83,24 +84,31 @@
    "offset": [
     0,
     1.9,
-    -0.5
+    -0.95
    ],
    "height": 0.6,
    "motion": {
-    "spin": 12
-   }
+    "spinZ": 12
+   },
+   "ready": true
   },
   {
    "name": "ram",
    "concept": "ram.png",
    "glb": "models/props/vfx-tower-drop-ram.glb",
    "offset": [
-    -0.1,
+    -0.25,
     1.6,
     0.2
    ],
    "height": 0.15,
-   "motion": {}
+   "motion": {},
+   "ready": true,
+   "rot": [
+    0,
+    1.5708,
+    0
+   ]
   }
  ]
 }
