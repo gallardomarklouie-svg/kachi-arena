@@ -1,0 +1,100 @@
+{
+ "asset": "vfx-recon-drone",
+ "replaces": "Dronemaster W recon drone (vfx/drone.js buildDrone); queue V35-V37",
+ "parts": [
+  {
+   "name": "body",
+   "concept": "body.png",
+   "glb": "models/props/vfx-recon-drone-body.glb",
+   "ready": false,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "height": 0.5,
+   "pivot": "center",
+   "motion": {}
+  },
+  {
+   "name": "rotor-0",
+   "concept": "rotor.png",
+   "glb": "models/props/vfx-recon-drone-rotor.glb",
+   "ready": false,
+   "offset": [
+    0.693,
+    0.14,
+    0.693
+   ],
+   "height": 0.12,
+   "pivot": "center",
+   "motion": {
+    "spin": 40
+   }
+  },
+  {
+   "name": "rotor-1",
+   "concept": "rotor.png",
+   "glb": "models/props/vfx-recon-drone-rotor.glb",
+   "ready": false,
+   "offset": [
+    -0.693,
+    0.14,
+    0.693
+   ],
+   "height": 0.12,
+   "pivot": "center",
+   "motion": {
+    "spin": 40
+   }
+  },
+  {
+   "name": "rotor-2",
+   "concept": "rotor.png",
+   "glb": "models/props/vfx-recon-drone-rotor.glb",
+   "ready": false,
+   "offset": [
+    -0.693,
+    0.14,
+    -0.693
+   ],
+   "height": 0.12,
+   "pivot": "center",
+   "motion": {
+    "spin": 40
+   }
+  },
+  {
+   "name": "rotor-3",
+   "concept": "rotor.png",
+   "glb": "models/props/vfx-recon-drone-rotor.glb",
+   "ready": false,
+   "offset": [
+    0.693,
+    0.14,
+    -0.693
+   ],
+   "height": 0.12,
+   "pivot": "center",
+   "motion": {
+    "spin": 40
+   }
+  },
+  {
+   "name": "eye",
+   "concept": "eye.png",
+   "glb": "models/props/vfx-recon-drone-eye.glb",
+   "ready": false,
+   "offset": [
+    0,
+    -0.06,
+    0.46
+   ],
+   "height": 0.26,
+   "pivot": "center",
+   "motion": {
+    "blink": 0.5
+   }
+  }
+ ]
+}

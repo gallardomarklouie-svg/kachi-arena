@@ -5,7 +5,7 @@
   {
    "name": "body",
    "glb": "models/props/env-cap-body.glb",
-   "ready": false,
+   "ready": true,
    "motion": {}
   },
   {

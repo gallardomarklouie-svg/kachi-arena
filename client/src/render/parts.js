@@ -24,7 +24,7 @@ function loadPart(url, height, center = false) {
   if (!glbs.has(key)) glbs.set(key, Promise.resolve(true).then(() => (new Promise((res) => loader.load('/' + url, (g) => {
     const s = g.scene, b = new THREE.Box3().setFromObject(s), k = height / ((b.max.y - b.min.y) || 1);
     s.scale.setScalar(k); s.position.set(-(b.min.x + b.max.x) / 2 * k, (center ? -(b.min.y + b.max.y) / 2 : -b.min.y) * k, -(b.min.z + b.max.z) / 2 * k); // bottom-centre pivot (centre for spinZ / bobbing parts)
-    s.traverse((o) => { if (o.isMesh) { o.material = Array.isArray(o.material) ? o.material.map(shareMat) : shareMat(o.material); o.castShadow = true; } });
+    s.traverse((o) => { if (o.isMesh) { o.material = Array.isArray(o.material) ? o.material.map(shareMat) : shareMat(o.material); o.castShadow = true; o.geometry.userData.shared = true; for (const m of [].concat(o.material)) m.userData.shared = true; } }); // cached + cloned across instances: disposeTree must skip
     const w = new THREE.Group(); w.add(s); res(w);
   }, undefined, () => res(null))))));
   return glbs.get(key);

@@ -5,13 +5,13 @@
   {
    "name": "coil",
    "glb": "models/props/env-cable-coil.glb",
-   "ready": false,
+   "ready": true,
    "motion": {}
   },
   {
    "name": "plug",
    "glb": "models/props/env-cable-plug.glb",
-   "ready": false,
+   "ready": true,
    "motion": {
     "sway": [
      0.35,

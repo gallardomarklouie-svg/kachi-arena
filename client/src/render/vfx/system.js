@@ -1,4 +1,4 @@
-// Small GPU-friendly VFX system: pooled flipbook point-sprites (one draw call per texture+blend),
+﻿// Small GPU-friendly VFX system: pooled flipbook point-sprites (one draw call per texture+blend),
 // ground decals, crossed-plane beams/columns, bone-attached emitters. Textures come from the owner's
 // MonsterOrchard VFX library (white/grey masks, tinted here) -> client/public/vfx/*.webp. See docs/VFX-MAP.md.
 import * as THREE from 'three';
@@ -102,7 +102,7 @@ void main(){
 const CAP = 768;
 class Batch { // all particles sharing one texture + blend mode: a single THREE.Points draw call
   constructor(scene, key, additive) {
-    this.key = key; this.spec = TEX[key]; this.n = 0; this.p = [];
+    this.key = key; this.add_k = additive ? 0.7 : 1; /* additive particles stack fast over heroes: global 0.7 cap */ this.spec = TEX[key]; this.n = 0; this.p = [];
     const g = new THREE.BufferGeometry();
     this.pos = new Float32Array(CAP * 3); this.col = new Float32Array(CAP * 3);
     this.size = new Float32Array(CAP); this.alpha = new Float32Array(CAP); this.frame = new Float32Array(CAP); this.rot = new Float32Array(CAP);
@@ -137,7 +137,7 @@ class Batch { // all particles sharing one texture + blend mode: a single THREE.
       this.size[w] = o.s0 + (o.s1 - o.s0) * k;
       // alpha envelope: quick fade-in (fi), fade-out over the last (fo) part of life, optional flicker
       const fi = o.fi ? Math.min(1, k / o.fi) : 1, fo = Math.min(1, (1 - k) / o.fo);
-      this.alpha[w] = o.a * fi * fo * (o.flick ? 0.65 + 0.35 * Math.sin(o.age * 40 + o.seed * 9) : 1);
+      this.alpha[w] = this.add_k * o.a * fi * fo * (o.flick ? 0.65 + 0.35 * Math.sin(o.age * 40 + o.seed * 9) : 1);
       this.frame[w] = this.spec.random ? o.cell : this.spec.loop || o.fps ? Math.floor(o.f0 + o.age * (o.fps || 24)) % this.frames : Math.min(this.frames - 1, Math.floor(k * this.frames));
       o.rz += o.rs * dt; this.rot[w] = o.rz;
       P[w++] = o;
@@ -250,7 +250,7 @@ export class VfxSystem {
       fx.obj.quaternion.setFromUnitVectors(X_AXIS, _v.normalize());
       const w = (o.width ?? 0.6) * (o.grow ? Math.min(1, fx.t / o.grow) : 1) * (o.shrink ? 1 - k * 0.8 : 1);
       fx.obj.scale.set(len, w, w);
-      fx.mat.opacity = (o.alpha ?? 1) * env * (o.flicker ? 0.6 + 0.4 * Math.random() : 1);
+      fx.mat.opacity = (o.additive === false ? 1 : 0.6) * (o.alpha ?? 1) * env * (o.flicker ? 0.6 + 0.4 * Math.random() : 1);
       if (o.flicker && Math.random() < 0.3) { const m = fx.mat.map, f = Math.random() < 0.5 ? -1 : 1; m.repeat.set(f, Math.random() < 0.5 ? -1 : 1); m.offset.set(f < 0 ? 1 : 0, m.repeat.y < 0 ? 1 : 0); } // mirror, never offset: Astra strips fade at both ends (an offset would cut a gap)
       if (o.scroll) fx.mat.map.offset.x -= o.scroll * 0.016;
     }

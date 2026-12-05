@@ -124,7 +124,7 @@ function cardHtml(id, roleIcon) {
     return `<div class="sc-skill ${k === 'R' ? 'ult' : ''}" tabindex="0" style="--i:${i}"><kbd>${k}</kbd><span>${esc(a.name || '')}</span>
       <div class="sc-tip"><b>${esc(a.name || '')}</b><small>${k === 'R' ? 'ULTIMATE · ' : ''}${a.mp ?? 0} MP · ${a.cd ?? 0}s</small><p>${esc(a.desc || '')}</p></div></div>`; }).join('');
   return `<div class="sc-emblem"><span class="sc-role">${roleIcon ? roleIcon(h.role) : ''}</span><span>${esc(h.role)}<b>${esc(m.element || '')}</b></span></div>
-    <div class="sc-pre">${esc(pre)}</div><h2 class="sc-name">${esc(nm)}</h2>
+    <div class="sc-pre">${esc(pre)}</div><h2 class="sc-name" style="font-size:calc(clamp(54px, 9.5vh, 112px) * ${Math.min(1, 7 / Math.max(1, nm.length)).toFixed(3)})">${esc(nm)}</h2>
     <div class="sc-title"><i></i>${esc(m.title || '')}</div>
     <p class="sc-desc">${esc(h.desc || '')}</p>
     <div class="sc-stats">${bars}</div>

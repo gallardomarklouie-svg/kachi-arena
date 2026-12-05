@@ -1,4 +1,4 @@
-// Grand layer (docs/SPEC-ATTRIBUTES-SHOPS.md section 4, docs/VFX-MAP.md "Grand layer"): anticipation -> release ->
+﻿// Grand layer (docs/SPEC-ATTRIBUTES-SHOPS.md section 4, docs/VFX-MAP.md "Grand layer"): anticipation -> release ->
 // impact -> aftermath for every skill, textured basic-attack swings/projectiles/impacts, and level-scaled hero auras.
 // All textures are from the owner's libraries (MonsterOrchard vfx + CC0 Brackeys bundle, see docs/ASSETS.md).
 // Level tiers: 1-5 basic, 6-11 enhanced, 12-17 strong, 18 max.
@@ -15,7 +15,7 @@ export const tierOf = (lvl) => (lvl >= 18 ? 3 : lvl >= 12 ? 2 : lvl >= 6 ? 1 : 0
 export const SIG = {
   'kachi-feudal':   { c: PAL.crimson, c2: PAL.white, arc: 'bSlashCres', hit: 'bHit', burst: 'bStarx', wake: 'petal', aura: 'petal', proj: 'bTrace' },
   'kachi-mage':     { c: PAL.cyan, c2: PAL.blue, arc: 'bTwirl', hit: 'bElec', burst: 'bElec', wake: 'glyph', aura: 'glyph', up: true, proj: 'bMagic' },
-  'kachi-engineer': { c: PAL.cyan, c2: PAL.white, arc: 'bSlashWide', hit: 'bZap', burst: 'bStarx', wake: 'ember', aura: 'star4', proj: 'bGlint' },
+  'kachi-engineer': { c: PAL.cyan, c2: PAL.ice, arc: 'bSlashWide', hit: 'bZap', burst: 'bStarx', wake: 'ember', aura: 'star4', proj: 'bGlint' },
   'kachi-ranger':   { c: PAL.cyan, c2: PAL.ice, arc: 'bSlashArc', hit: 'bHit', burst: 'bStarx', wake: 'star4', aura: 'feather', proj: 'bTrace2' },
   'kachi-brawler':  { c: PAL.red, c2: PAL.cyan, arc: 'bSlashWide', hit: 'bImpact', burst: 'bElec', wake: 'ember', aura: 'ember', proj: 'bZap' },
   'kachi-shadow':   { c: PAL.violet, c2: PAL.royal, arc: 'bTwirl2', hit: 'bVortex', burst: 'bVortex', wake: 'wisp', aura: 'wisp', up: true, proj: 'bGlint6' },
@@ -102,9 +102,9 @@ export class Grand {
   // layered ground impact: white core + hero flipbook + rays + double shockwave + sparks + dust + light
   impact(p, s, S, r, big) {
     const V = this.V, up = { x: p.x, y: (p.y || 0) + 1, z: p.z };
-    this.flash(up, 3.2 * S, PAL.white, 0.14);
-    this.flip(up, s.burst, (big ? 6.5 : 4.2) * S, s.c, 0.45);
-    V.burst(up, { tex: 'bRays', n: 1, life: 0.22, size: [3 * S, 7 * S], color: s.c2, fadeIn: 0.01, fadeOut: 0.8, rotSpeed: 0 });
+    this.flash(up, 1.8 * S, PAL.white, 0.12); // was 3.2: stacked skill impacts blew heroes out to white
+    this.flip(up, s.burst, (big ? 4.8 : 3) * S, s.c, 0.4, { alpha: 0.75 });
+    V.burst(up, { tex: 'bRays', n: 1, life: 0.22, size: [3 * S, 5 * S], color: s.c, alpha: 0.5, fadeIn: 0.01, fadeOut: 0.8, rotSpeed: 0 });
     this.ring(p, r * 1.05, s.c, 0.45); V.later(0.07, () => this.ring(p, r * 0.75, PAL.white, 0.35, 'bRingThin'));
     this.sparks(up, s.c2, 10 * S, 9); this.sparks(up, s.c, 6 * S, 6);
     this.dust(p, Math.min(4, r * 0.7), big ? 7 : 4);
@@ -142,7 +142,7 @@ export class Grand {
     const s = sigOf(v.kind), tier = tierOf(v.lvl || 1), S = (1 + 0.25 * tier) * (fin ? 1.4 : 1) * (crit ? 1.3 : 1), V = this.V;
     const up = { x: p.x, y: 1.2, z: p.z };
     this.flip(up, s.hit, 2.4 * S, s.c, 0.32);
-    this.flash(up, 1.6 * S, PAL.white, 0.1); this.glint(up, 1.8 * S, s.c2, 0.16);
+    this.flash(up, 1.0 * S, PAL.white, 0.1); this.glint(up, 1.8 * S, s.c2, 0.16);
     this.sparks(up, s.c, 5 + 4 * tier + (fin ? 6 : 0), 6 + tier);
     if (tier >= 1 || fin) this.ring(p, 1.2 * S, s.c, 0.3, 'bRingThin', 0.85);
     if (tier >= 2) V.burst(up, { tex: 'bRays', n: 1, life: 0.16, size: [1.5 * S, 3.5 * S], color: s.c, fadeIn: 0.01, fadeOut: 0.8, rotSpeed: 0 });
@@ -154,7 +154,7 @@ export class Grand {
   // tier >= 2 adds a spinning twirl, tier 3 a second sparkle stream
   projHead(kind, getPos, alive, tier, big) {
     const s = sigOf(kind), V = this.V, S = (1 + 0.2 * tier) * (big ? 1.6 : 1), dur = 4;
-    V.emit(getPos, { local: true, alive, tex: 'bCore', rate: 70, duration: dur, life: 0.07, size: [1.5 * S, 1.2 * S], color: PAL.white, fadeIn: 0, fadeOut: 0.5, rotSpeed: 0 });
+    V.emit(getPos, { local: true, alive, tex: 'bCore', rate: 35, duration: dur, life: 0.07, size: [0.8 * S, 0.6 * S], color: PAL.white, alpha: 0.7, fadeIn: 0, fadeOut: 0.5, rotSpeed: 0 });
     V.emit(getPos, { local: true, alive, tex: s.proj, rate: 40, duration: dur, life: 0.1, size: [1.9 * S, 1.4 * S], color: s.c, fadeIn: 0, rotSpeed: 5 });
     V.emit(getPos, { alive, tex: s.wake, rate: 45 + 25 * tier, duration: dur, life: [0.25, 0.5], size: [0.45 * S, 0.05], speed: 0.9, drag: 2, color: s.c2, upright: !!s.up, fadeOut: 0.7 });
     if (tier >= 1 && SIG[kind]) V.emit(getPos, { local: true, alive, tex: glyphOf(kind), rate: 16, duration: dur, life: 0.12, size: [1.3 * S, 1.6 * S], color: s.c, rotSpeed: 6, alpha: 0.85 }); // signature inscription on the shot

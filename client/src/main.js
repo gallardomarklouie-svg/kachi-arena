@@ -125,8 +125,10 @@ function nearestUnit(p) {
 }
 function show(id) { for (const s of ['lobby', 'game', 'end']) $('#' + s).classList.toggle('hidden', s !== id); }
 
-function startPrewarm(g) { if (g.prewarmed) return; g.prewarmed = true; // runs from the lobby (net 'room') so it is done before the match starts // compile creep + VFX materials now, not when the first creep walks on screen
-    Promise.all([creepGlbs, androidPrewarmObjs().catch(() => []), partsWarmUp(['rune-crystal', 'holo-pylon', 'vfx-data-projectile', 'vfx-circuit-bolt', 'vfx-fibre-arrow', 'vfx-ribbon-hook', 'vfx-paste-syringe', 'vfx-wafer-shard', 'vfx-tower-drop', 'tower-crane', ...NEW_HERO_PARTS]).catch(() => []), warmWorldParts(WORLD_ASSETS).catch(() => [])]).then(([list, android, partObjs]) => {
+function startPrewarm(g) { if (g.prewarmed) return; g.prewarmed = true;
+  // camp env-prop GLBs (render/world/camps.js) arrive after the warm-up: upload their textures the moment they load, not on first sight (50 ms hitch at camp-t3f-a)
+  globalThis.__kaWarmMats = (mats) => { for (const m of mats) for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) if (m?.[k]) g.quality.renderer.initTexture(m[k]); }; // runs from the lobby (net 'room') so it is done before the match starts // compile creep + VFX materials now, not when the first creep walks on screen
+    Promise.all([creepGlbs, androidPrewarmObjs().catch(() => []), partsWarmUp(['rune-crystal', 'holo-pylon', 'vfx-data-projectile', 'vfx-circuit-bolt', 'vfx-fibre-arrow', 'vfx-ribbon-hook', 'vfx-paste-syringe', 'vfx-wafer-shard', 'vfx-tower-drop', 'vfx-recon-drone', 'vfx-server-rack', 'tower-crane', ...NEW_HERO_PARTS]).catch(() => []), warmWorldParts(WORLD_ASSETS).catch(() => [])]).then(([list, android, partObjs]) => {
       partObjs = [...partObjs, ...worldPartMaterials().map((m) => new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.1), m))]; // city prop GLB materials (world/instparts.js)
       const objs = [...Object.keys(CREEPS).map((k) => proceduralCreep(k)), ...android, ...partObjs, timeDomePrewarm(), bubblePrewarm(), ...(g.fx.vfx?.warmObjs?.() || []), ...(g.actions.grand?.warmObjs?.() || []), droneWarmObj(), rackWarmObj(), ...newHeroWarmObjs(), ...g.shops.prewarmObjs()]; // + android shells / time dome (android.js, android-fx.js)
       for (const gl of list) if (gl) { const m = SkeletonUtils.clone(gl.scene); m.traverse((o) => { if (o.isMesh) o.castShadow = true; }); objs.push(m); }

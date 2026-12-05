@@ -360,11 +360,24 @@ export class Hud {
   // Boss / milestone / teleport banners (called with every snapshot fx).
   onWorldFx(f, me) {
     const root = this.bars.parentElement;
+    // Announcement stack (owner 5 Dec): newest card slides in on top, older ones shift down + shrink, max 3, each fades after a few s.
+    // Owner 5 Dec v2: one card at a time near the top (never mid-screen); queued cards follow with a smooth fade.
+    const stackCard = (el, ms) => {
+      const q = (this.cardQ ??= []); if (el.classList.contains('combo-pop')) for (let i = q.length - 1; i >= 0; i--) if (q[i][0].classList.contains('combo-pop')) q.splice(i, 1); // only the newest combo count waits (stale "x9" pops repeated for 10+ s)
+      q.push([el, ms]); if (q.length > 6) q.splice(0, q.length - 6);
+      const next = () => {
+        if (this.cardBusy || !q.length) return; const [c, t] = q.shift(); this.cardBusy = true;
+        const box = root.querySelector('#bossBanner'); box.appendChild(c);
+        const dur = q.length > 2 ? Math.min(t, 1600) : t; // backlog -> shorter
+        setTimeout(() => c.classList.add('out'), Math.max(500, dur - 450));
+        setTimeout(() => { c.remove(); this.cardBusy = false; next(); }, dur);
+      };
+      next();
+    };
     const banner = (html, cls, ms = 3500, plate = 'info') => { // Astra plate (fx/astra/banners) behind live text; entrance + exit animation
       const el = document.createElement('div'); el.className = 'bbanner plate ' + cls; el.innerHTML = html;
       el.style.backgroundImage = `url(/fx/astra/banners/plate-${plate}.webp)`;
-      root.querySelector('#bossBanner').appendChild(el);
-      setTimeout(() => el.classList.add('out'), Math.max(400, ms - 380)); setTimeout(() => el.remove(), ms);
+      stackCard(el, ms);
     };
     const mine = me && f.team === me.team, team = f.team === 'A' ? 'TEAM RED' : 'TEAM NAVY';
     if (f.kind === 'rune-spawn') { this.runePing = { x: f.x, z: f.z, col: f.type === 'bounty' ? '#3fffb0' : '#b38cff', until: performance.now() + 3500 }; return; }
@@ -391,9 +404,8 @@ export class Hud {
     }
     if (f.kind === 'skillup' && f.evolved && me && f.id === me.id) banner(`<small>SKILL EVOLVED</small>${esc(f.name)}`, 'ally', 4500);
     else if (f.kind === 'combo' && me && (f.by === me.id || f.id === me.id)) { // combo name pop + counter
-      const el = document.createElement('div'); el.className = 'combo-pop'; el.textContent = `${f.name || "COMBO"}!${f.step > 1 ? ' x' + f.step : ''}`;
-      el.style.cssText = 'position:fixed;left:50%;top:28%;transform:translateX(-50%);font:900 28px Montserrat,sans-serif;color:#fff;text-shadow:0 0 14px #3fd6ff,0 2px 6px #000;pointer-events:none;z-index:50';
-      root.appendChild(el); setTimeout(() => el.remove(), 1200);
+      const el = document.createElement('div'); el.className = 'bbanner combo-pop'; el.textContent = `${f.name || "COMBO"}!${f.step > 1 ? ' x' + f.step : ''}`;
+      stackCard(el, 1800);
     }
     else if (f.kind === 'super-unlock') banner(`<small>${me && f.id === me.id ? 'SECRET SUPER ULTIMATE UNLOCKED · press F' : team + ' · MAX LEVEL'}</small>${esc(f.name || '???')}`, mine ? 'ally' : 'enemy', 6000);
     else     if (f.kind === 'boss-evolve') banner(`<small>NEW BOSS</small>${esc(f.name)}${f.stack ? ` <em>★${f.stack}</em>` : ''}`, 'evolve', 4000);

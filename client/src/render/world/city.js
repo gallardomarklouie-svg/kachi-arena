@@ -6,6 +6,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { clear, rng, LAMPS, STORES, SCREEN, BLOCKS, STREETS } from './layout.js';
 import { buildGround, G0, GSPAN } from './ground.js';
 import { buildCamps } from './camps.js';
+import { CAMPS } from '@kachi/shared/src/creeps.js';
 
 const TEAM = { A: 0xd7262e, B: 0x2f5bd6 };
 const neon = (hex, k = 3) => new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(k), toneMapped: false, fog: false });
@@ -197,7 +198,8 @@ function skyline(scene, anim) {
 function store(scene, team) {
   const { x, z, ry } = STORES[team], col = TEAM[team];
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry;
-  const W = 22, D = 14, H = 11, nm = neon(col, 3.5);
+  const W = 22, D = 10, H = 7.3, // matches the Tripo body fitted to the 22 m footprint (store-shell.json body height 7.3)
+    nm = neon(col, 3.5);
   const box = (f, w, h, d, px, py, pz, mat, shadow) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(px, py, pz); if (shadow) m.castShadow = m.receiveShadow = true; f.add(m); return m; };
   const shell = assemble('store-shell', {
     body: () => { const f = new THREE.Group();
@@ -215,11 +217,11 @@ function store(scene, team) {
   g.add(shell);
   // facade logo sign (official logo file, not redrawn)
   const back = new THREE.Mesh(new THREE.PlaneGeometry(17, 4.2), new THREE.MeshBasicMaterial({ color: 0x070b14 }));
-  back.position.set(0, 8.6, D / 2 + 0.03); g.add(back);
+  back.position.set(0, H - 1.7, D / 2 + 0.03); g.add(back);
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(15.5, 15.5 * 721 / 2341), new THREE.MeshBasicMaterial({ map: logoTex('/brand/logo_tagline_white.png'), transparent: true, toneMapped: false, color: new THREE.Color(1.6, 1.6, 1.6) }));
-  sign.position.set(0, 8.6, D / 2 + 0.06); g.add(sign);
+  sign.position.set(0, H - 1.7, D / 2 + 0.06); g.add(sign);
   const logo2 = new THREE.Mesh(new THREE.PlaneGeometry(12.6, 12.6 * 317 / 1388), new THREE.MeshBasicMaterial({ map: logoTex('/brand/logo_pc_worth_v2.png'), transparent: true, toneMapped: false, color: new THREE.Color(1.5, 1.5, 1.5) }));
-  logo2.position.set(0, H + 4.6, 0.2); g.add(logo2);
+  logo2.position.set(0, H + 4.6, 1.3); g.add(logo2);
   // display podiums with glowing PCs in the window
   for (const sx of [-6, 0, 6]) {
     const pod = assemble('store-podium', { 'podium-pc': () => { const f = new THREE.Group();
@@ -333,13 +335,15 @@ function props(scene, anim) {
     if (R() < 0.8) cars.push({ x: v + R() * 2, z: c + side * 3, ry: Math.PI / 2 + (side > 0 ? 0 : Math.PI) });
   }
   for (const z of [51.5, 54.5, 57.5, 63.5, 66.5]) if (R() < 0.85) cars.push({ x: 4, z, ry: Math.PI / 2 + (R() < 0.5 ? 0 : Math.PI) });
+  const clearOfCamps = (p) => CAMPS.every((c) => Math.hypot(p.x - c.x, p.z - c.z) > (c.leash || 10) + 3);
+  const parked = cars.filter(clearOfCamps);
   const carParts = [
     { part: 'body', geo: at(new THREE.BoxGeometry(1.9, 0.75, 4.3), 0, 0.6, 0), mat: std(0xffffff, { metalness: 0.6, roughness: 0.35 }), tint: true },
     { part: 'body', geo: at(new THREE.BoxGeometry(1.7, 0.65, 2.3), 0, 1.25, -0.2), mat: std(0x0e131d, { metalness: 0.9, roughness: 0.15 }) },
     { part: 'lights', geo: at(new THREE.BoxGeometry(1.6, 0.14, 0.06), 0, 0.75, 2.16), mat: neon(0xfff1dd, 2.2), noShadow: true },
     { part: 'lights', geo: at(new THREE.BoxGeometry(1.6, 0.12, 0.06), 0, 0.8, -2.16), mat: neon(0xff1a28, 2.5), noShadow: true },
   ];
-  placeAsset(scene, 'parked-car', carParts, cars, { colors: [0xe8eaee, 0x9aa0aa, 0x1a1d24, 0xb3222b, 0x23407e, 0x3f8f9a, 0x5c6270].map((c) => new THREE.Color(c)) });
+  placeAsset(scene, 'parked-car', carParts, parked, { colors: [0xe8eaee, 0x9aa0aa, 0x1a1d24, 0xb3222b, 0x23407e, 0x3f8f9a, 0x5c6270].map((c) => new THREE.Color(c)) });
 
   // dumpsters in the alley (west of the camp)
   placeAsset(scene, 'dumpster', [{ part: 'bin', geo: at(new THREE.BoxGeometry(2.6, 1.4, 1.5), 0, 0.7, 0), mat: std(0x2f5a46) }, { part: 'lid', geo: at(new THREE.BoxGeometry(2.7, 0.12, 1.6), 0, 1.45, 0), mat: std(0x1b1f25) }],

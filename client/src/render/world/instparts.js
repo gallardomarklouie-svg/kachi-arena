@@ -10,6 +10,10 @@ import { loadSpec } from '../parts.js'; // GLBs load only when the spec part has
 const loader = new GLTFLoader(), glbs = new Map(), mats = new Map();
 const shareMat = (m) => { const k = `${m.name}|${m.color?.getHexString?.()}|${m.map?.uuid || ''}`; if (!mats.has(k)) mats.set(k, m); return mats.get(k); };
 
+// Quantized GLBs (KHR_mesh_quantization: normalized int16 positions + node scale) clamp to [-1, 1] when a matrix is
+// baked into the attribute, so a 4 m car collapsed into a 2 m cube half under the road. Bake into float copies instead.
+const floatGeo = (g0) => { const g = g0.clone(); for (const n of ['position', 'normal']) { const a = g.attributes[n]; if (a && (a.normalized || !(a.array instanceof Float32Array))) { const f = new Float32Array(a.count * a.itemSize); for (let i = 0; i < a.count; i++) for (let j = 0; j < a.itemSize; j++) f[i * a.itemSize + j] = a.getComponent(i, j); g.setAttribute(n, new THREE.BufferAttribute(f, a.itemSize)); } } return g; };
+
 // -> [{ geo, mat }] with the part's normalise + offset transform baked in, or null when the GLB is missing.
 function partMeshes(p) {
   const url = '/' + p.glb;
@@ -19,7 +23,7 @@ function partMeshes(p) {
     const fit = new THREE.Matrix4().makeTranslation(ox - (b.min.x + b.max.x) / 2 * k, oy - b.min.y * k, oz - (b.min.z + b.max.z) / 2 * k)
       .multiply(new THREE.Matrix4().makeScale(k, k, k));
     const out = [];
-    s.traverse((o) => { if (o.isMesh) out.push({ geo: o.geometry.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(fit, o.matrixWorld)), mat: shareMat(Array.isArray(o.material) ? o.material[0] : o.material) }); });
+    s.traverse((o) => { if (o.isMesh) out.push({ geo: floatGeo(o.geometry).applyMatrix4(new THREE.Matrix4().multiplyMatrices(fit, o.matrixWorld)), mat: shareMat(Array.isArray(o.material) ? o.material[0] : o.material) }); });
     res(out);
   }, undefined, () => res(null)))));
   return glbs.get(url);
@@ -55,6 +59,7 @@ function inst(scene, geo, mat, matrices, { shadow, tintCols }) {
 // fallback: [{ part, geo, mat, tint?, noShadow? }]; list: [{ x, y?, z, ry?, s? }]; colors: tint palette for tint parts.
 export function placeAsset(scene, asset, fallback, list, { shadow = true, colors } = {}) {
   if (!list.length) return;
+  ((globalThis.__kaAssets ??= {})[asset] ??= []).push({ list, root: scene }); // root may be an offset group: use root.localToWorld // QA hook: placement list per asset (D:\kachi-tmp\qa\rolling\roll.mjs camera views)
   const o = new THREE.Object3D();
   const matrices = list.map((it) => { o.position.set(it.x, it.y || 0, it.z); o.rotation.set(0, it.ry || 0, 0); o.scale.setScalar(it.s || 1); o.updateMatrix(); return o.matrix.clone(); });
   const byPart = new Map(), specP = loadSpec(asset);

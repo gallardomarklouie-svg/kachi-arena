@@ -11,13 +11,13 @@
   {
    "name": "heatspreader",
    "glb": "models/props/env-ram-heatspreader.glb",
-   "ready": false,
+   "ready": true,
    "motion": {}
   },
   {
    "name": "ledbar",
    "glb": "models/props/env-ram-ledbar.glb",
-   "ready": false,
+   "ready": true,
    "motion": {
     "blink": 2.5
    },

@@ -3,6 +3,7 @@
 // Geometry + materials are created once and shared (no per-cast shader compile); droneWarmObj() goes into the
 // loading-time Quality.prewarm list so the first cast never stalls the frame.
 import * as THREE from 'three';
+import { assemble } from '../parts.js';
 
 let K = null;
 function kit() {
@@ -27,23 +28,25 @@ function kit() {
   return K;
 }
 
+// Parts (Astra -> Tripo, recipe models/props/parts/vfx-recon-drone.json, V35-V37): body, rotor-0..3 (spin), eye (blink).
+// Each part uses its GLB once the recipe says "ready": true; until then the shared-kit code shapes below are the fallback.
+const ROTOR_AT = [0, 1, 2, 3].map((i) => { const a = Math.PI / 4 + i * Math.PI / 2; return [Math.cos(a), Math.sin(a), a]; });
 export function buildDrone() {
-  const k = kit(), d = new THREE.Group(), rotors = [];
+  const k = kit(), fb = {};
   const mesh = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.castShadow = false; return m; };
-  d.add(mesh(k.gBody, k.body));
-  const top = mesh(k.gTop, k.trim); top.position.y = 0.23; d.add(top);
-  for (let i = 0; i < 4; i++) {
-    const a = Math.PI / 4 + i * Math.PI / 2, ax = Math.cos(a), az = Math.sin(a);
-    const arm = mesh(k.gArm, k.body); arm.position.set(ax * 0.55, 0.06, az * 0.55); arm.rotation.y = -a; d.add(arm);
-    const fan = new THREE.Group(); fan.position.set(ax * 0.98, 0.14, az * 0.98);
-    const ring = mesh(k.gRing, k.trim); ring.rotation.x = Math.PI / 2; fan.add(ring); // PC case-fan frame
-    const rot = new THREE.Group(); rot.add(mesh(k.gHub, k.body));
-    for (let b = 0; b < 3; b++) { const bl = mesh(k.gBlade, k.blade); bl.position.y = 0.02; bl.rotation.y = b * Math.PI / 3; bl.rotation.x = 0.25; rot.add(bl); }
-    fan.add(rot); rotors.push(rot); d.add(fan);
-  }
-  const eye = mesh(k.gEye, k.eye); eye.position.set(0, -0.06, 0.46); d.add(eye);
-  const glow = mesh(k.gGlow, k.glow); glow.position.copy(eye.position); d.add(glow);
-  d.userData = { rotors, glow };
+  fb.body = () => { const g = new THREE.Group(); g.add(mesh(k.gBody, k.body));
+    const top = mesh(k.gTop, k.trim); top.position.y = 0.23; g.add(top);
+    for (const [ax, az, a] of ROTOR_AT) { const arm = mesh(k.gArm, k.body); arm.position.set(ax * 0.55, 0.06, az * 0.55); arm.rotation.y = -a; g.add(arm); }
+    return g; };
+  const rotor = () => { const fan = new THREE.Group(); const ring = mesh(k.gRing, k.trim); ring.rotation.x = Math.PI / 2; fan.add(ring); // PC case-fan frame
+    fan.add(mesh(k.gHub, k.body));
+    for (let b = 0; b < 3; b++) { const bl = mesh(k.gBlade, k.blade); bl.position.y = 0.02; bl.rotation.y = b * Math.PI / 3; bl.rotation.x = 0.25; fan.add(bl); }
+    return fan; };
+  ROTOR_AT.forEach((_, i) => { fb['rotor-' + i] = rotor; });
+  fb.eye = () => mesh(k.gEye, k.eye);
+  const d = assemble('vfx-recon-drone', fb);
+  const glow = mesh(k.gGlow, k.glow); glow.position.set(0, -0.06, 0.46); d.add(glow); // code VFX glow stays
+  d.userData = { glow };
   return d;
 }
 
@@ -59,7 +62,7 @@ export function reconDrone(V, from, to, dur = 8) {
   let last = 0;
   V.custom(root, { life, place(fx) {
     const t = fx.t, dt = Math.max(0, t - last); last = t;
-    for (const r of d.userData.rotors) r.rotation.y += dt * 40;
+    d.tick(dt); // rotor spin + eye blink (parts.js motion)
     let x, z, y, gy;
     if (t < fly) { const e = t / fly, s = e * e * (3 - 2 * e); x = from.x + (to.x - from.x) * s; z = from.z + (to.z - from.z) * s; gy = from.y + (to.y - from.y) * s; y = gy + 1.8 + (H - 1.8) * s + Math.sin(e * Math.PI) * 1.2; d.rotation.set(0.35 * (1 - s), yaw, 0); }
     else { const h = t - fly; x = to.x + Math.sin(h * 0.9) * 0.25; z = to.z + Math.cos(h * 0.7) * 0.25; gy = to.y; y = gy + H + Math.sin(h * 2.4) * 0.22; d.rotation.set(Math.sin(h * 1.7) * 0.06, yaw + h * 0.4, Math.cos(h * 1.3) * 0.06); }
@@ -81,25 +84,30 @@ function rkit() {
   for (const v of Object.values(RK)) if (v?.userData) v.userData.shared = true;
   return RK;
 }
+// Parts (recipe models/props/parts/vfx-server-rack.json, V38-V39): frame (bottom pivot at y -1.1) + sled-0..5 (centre pivot).
 export function buildRack() {
-  const k = rkit(), g = new THREE.Group(), sleds = [];
-  g.add(new THREE.Mesh(k.gFrame, k.frame));
-  for (const sx of [-0.47, 0.47]) { const r = new THREE.Mesh(k.gRail, k.trim); r.position.set(sx, 0, 0.5); g.add(r); }
-  const bez = new THREE.Mesh(k.gBezel, k.frame); bez.position.z = 0.52; g.add(bez);
-  for (let i = 0; i < 6; i++) { const y = -0.8 + i * 0.32, s = new THREE.Mesh(k.gSled, k.sled); s.position.set(0, y, 0.33); g.add(s); sleds.push(s);
-    const l = new THREE.Mesh(k.gLed, k.led); l.position.set(0.3, 0, 0.27); s.add(l); }
-  g.userData = { sleds, bezel: bez }; return g;
+  const k = rkit(), sleds = []; let bezel = null;
+  const fb = { frame: () => { const f = new THREE.Group(), g = new THREE.Group(); g.position.y = 1.1; f.add(g); // holder sits at y -1.1
+    g.add(new THREE.Mesh(k.gFrame, k.frame));
+    for (const sx of [-0.47, 0.47]) { const r = new THREE.Mesh(k.gRail, k.trim); r.position.set(sx, 0, 0.5); g.add(r); }
+    bezel = new THREE.Mesh(k.gBezel, k.frame); bezel.position.z = 0.52; g.add(bezel); return f; } };
+  const sled = () => { const s = new THREE.Group(); s.add(new THREE.Mesh(k.gSled, k.sled)); const l = new THREE.Mesh(k.gLed, k.led); l.position.set(0.3, 0, 0.27); s.add(l); return s; };
+  for (let i = 0; i < 6; i++) fb['sled-' + i] = sled;
+  const g = assemble('vfx-server-rack', fb);
+  g.userData = { sleds, get bezel() { return bezel; } };
+  g.addEventListener('assembled', () => { for (let i = 0; i < 6; i++) if (g.parts['sled-' + i]) sleds.push(g.parts['sled-' + i]); });
+  return g;
 }
 export function rackWarmObj() { return buildRack(); }
 // actions: Actions instance (uses its add(obj, life, step)); s = rack width
 export function fallingRack(actions, x, z, life, s) {
-  const g = buildRack(), fall = Math.max(0.25, life), total = fall + 2, { sleds, bezel } = g.userData;
-  const vel = sleds.map(() => [(Math.random() - 0.5) * 3, 2 + Math.random() * 2, 1.5 + Math.random() * 2, (Math.random() - 0.5) * 8]);
+  const g = buildRack(), fall = Math.max(0.25, life), total = fall + 2, { sleds } = g.userData;
+  const vel = [0, 1, 2, 3, 4, 5].map(() => [(Math.random() - 0.5) * 3, 2 + Math.random() * 2, 1.5 + Math.random() * 2, (Math.random() - 0.5) * 8]);
   g.scale.setScalar(s); g.rotation.y = Math.random() * 6.28;
   actions.add(g, total, (o, k, dt, t) => {
     const f = Math.min(1, t / fall); o.position.set(x, s * 1.1 + 24 * (1 - f * f), z);
     if (t > fall) { const h = t - fall; // break apart: bezel swings open, sleds fly out and drop
-      bezel.rotation.y = Math.min(1.6, h * 5); bezel.position.x = Math.min(0.4, h * 1.2);
+      const bezel = g.userData.bezel; if (bezel) { bezel.rotation.y = Math.min(1.6, h * 5); bezel.position.x = Math.min(0.4, h * 1.2); }
       sleds.forEach((sl, i) => { const v = vel[i]; sl.position.x = v[0] * h; sl.position.z = 0.33 + v[2] * h; sl.position.y = Math.max(-1.1 + i * 0.02, -0.8 + i * 0.32 + v[1] * h - 6 * h * h); sl.rotation.z = v[3] * Math.min(h, 0.6); }); }
     if (t > total - 0.5) o.scale.setScalar(s * Math.max(0.01, (total - t) / 0.5));
   });

@@ -418,6 +418,14 @@ body.ka-perf #console *, body.ka-perf #topres * { animation:none !important; tra
 .bbanner.plate.p-streak3 { font-size:42px; text-shadow:0 0 18px #ff2346, 0 0 30px #b06bff, 0 3px 6px #000; animation:plateIn .5s cubic-bezier(.2,1.5,.4,1) both, plateShake .5s .45s ease-out; }
 .bbanner.plate.p-info { font-size:28px; }
 .bbanner.plate.out { animation:plateOut .38s ease-in forwards; }
+/* announcement cards: one at a time, small, top of screen, smooth fade (owner 5 Dec v2) */
+#bossBanner { top:7%; z-index:60; }
+#bossBanner > .bbanner { animation:cardIn .4s ease-out both; transition:opacity .45s ease, transform .45s ease; }
+#bossBanner > .bbanner.plate { width:min(380px, 70vw); font-size:26px; }
+#bossBanner > .bbanner.plate.p-streak3 { font-size:30px; }
+#bossBanner > .bbanner.combo-pop { font:900 22px Montserrat, sans-serif; padding:5px 18px; background:#0d1b3dcc; border-color:#3fd6ff; box-shadow:0 0 14px #3fd6ff55; }
+#bossBanner > .bbanner.out { animation:none; opacity:0; transform:translateY(-8px); }
+@keyframes cardIn { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:none; } }
 @keyframes plateIn { 0% { transform:scaleX(.05) scaleY(1.6); opacity:0; filter:brightness(3); } 60% { transform:scaleX(1.08) scaleY(.95); opacity:1; } 100% { transform:none; filter:none; } }
 @keyframes plateOut { to { transform:translateY(-18px) scaleY(.2); opacity:0; filter:brightness(2.5); } }
 @keyframes plateShake { 20% { transform:translateX(-6px); } 40% { transform:translateX(5px); } 60% { transform:translateX(-3px); } 80% { transform:translateX(2px); } }

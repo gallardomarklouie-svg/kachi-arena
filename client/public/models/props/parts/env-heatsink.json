@@ -11,7 +11,7 @@
   {
    "name": "fins",
    "glb": "models/props/env-heatsink-fins.glb",
-   "ready": false,
+   "ready": true,
    "motion": {}
   }
  ]

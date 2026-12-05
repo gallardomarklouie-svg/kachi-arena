@@ -204,7 +204,7 @@ export class ShopWorld {
       let o = this.items.get(it.gid);
       if (!o) {
         const legend = !!it.legend, c = makeChest(chestTier(it)), g = c.g;
-        if (legend) { const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.35, 8, 12, 1, true), new THREE.MeshBasicMaterial({ map: astraTex('beam-column'), color: 0xff2346, transparent: true, opacity: 0.8, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })); beam.position.y = 4; g.add(beam); }
+        if (legend) { const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.35, 8, 12, 1, true), new THREE.MeshBasicMaterial({ map: astraTex('beam-column'), color: 0xff2346, transparent: true, opacity: 0.45, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })); beam.position.y = 4; g.add(beam); }
         const label = tag([ITEMS[it.item]?.name || it.item, legend ? 'LEGENDARY · right-click to pick up' : it.rarity ? `${it.rarity.toUpperCase()} BOSS COMPONENT · right-click` : 'right-click to pick up'], 512, 128); label.scale.set(3, 0.75, 1); label.position.y = 1.9 / g.scale.x; c.label = label; g.add(label);
         this.scene.add(g); o = c; this.items.set(it.gid, o);
       }

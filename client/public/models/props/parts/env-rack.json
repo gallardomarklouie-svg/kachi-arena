@@ -5,13 +5,13 @@
   {
    "name": "frame",
    "glb": "models/props/env-rack-frame.glb",
-   "ready": false,
+   "ready": true,
    "motion": {}
   },
   {
    "name": "ledpanel",
    "glb": "models/props/env-rack-ledpanel.glb",
-   "ready": false,
+   "ready": true,
    "motion": {
     "blink": 3.3
    },

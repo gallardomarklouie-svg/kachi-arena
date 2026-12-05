@@ -216,7 +216,10 @@ export class Game {
         if (c.stun) cc(this, tgt, 'stun', c.stun);
         if (c.consume && mk) delete mk[c.after];
         if (c.reset && src.cds[ab.slot] != null) src.cds[ab.slot] = 0;
-        src.comboStep = T - (src.lastComboT || -9) < 4 ? (src.comboStep || 0) + 1 : 1; src.lastComboT = T;
+        // Damage-over-time ticks (puddles, beams) re-hit every frame: announce/count a combo once per target per window, not per tick.
+        const ck = src.id + '|' + (c.name || ab.slot), seen = (tgt.comboSeen ??= {});
+        if (T - (seen[ck] ?? -99) < Math.max(1, c.window || 2)) continue; seen[ck] = T;
+        src.comboStep = T - (src.lastComboT || -9) < 4 ? Math.min(9, (src.comboStep || 0) + 1) : 1; src.lastComboT = T;
         this.fx.push({ kind: 'combo', name: c.name || 'COMBO', step: src.comboStep, x: tgt.x, z: tgt.z, id: tgt.id, by: src.id });
       }
       if (src.overclockUntil > this.time) amount *= 1 + (src.overclockBonus || 0);

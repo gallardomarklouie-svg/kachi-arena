@@ -5,13 +5,13 @@
   {
    "name": "base",
    "glb": "models/props/env-pylon-base.glb",
-   "ready": false,
+   "ready": true,
    "motion": {}
   },
   {
    "name": "ring",
    "glb": "models/props/env-pylon-ring.glb",
-   "ready": false,
+   "ready": true,
    "motion": {
     "bob": [
      0.1,
@@ -24,7 +24,7 @@
   {
    "name": "orb",
    "glb": "models/props/env-pylon-orb.glb",
-   "ready": false,
+   "ready": true,
    "motion": {
     "bob": [
      0.14,

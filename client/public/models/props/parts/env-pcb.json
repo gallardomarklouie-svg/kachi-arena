@@ -5,13 +5,13 @@
   {
    "name": "board",
    "glb": "models/props/env-pcb-board.glb",
-   "ready": false,
+   "ready": true,
    "motion": {}
   },
   {
    "name": "chip",
    "glb": "models/props/env-pcb-chip.glb",
-   "ready": false,
+   "ready": true,
    "motion": {
     "bob": [
      0.12,
@@ -24,7 +24,7 @@
   {
    "name": "chipglow",
    "glb": "models/props/env-pcb-chipglow.glb",
-   "ready": false,
+   "ready": true,
    "motion": {
     "bob": [
      0.12,

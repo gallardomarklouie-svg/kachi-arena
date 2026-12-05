@@ -1,4 +1,4 @@
-import { spawnTurret } from '../props.js';
+﻿import { spawnTurret } from '../props.js';
 // Mapping table: game fx event -> VFX recipe. Timings/attach points documented in docs/VFX-MAP.md.
 // Brand palette only (navy / red / white / cyan / blue). No yellow or gold anywhere.
 import * as THREE from 'three';
@@ -167,8 +167,8 @@ export const ABILITY_FX = {
     V.decal(c, { tex: 'spiral', size: [2.4, 2.4], life: dur, color: PAL.cyan, spin: 9, alpha: 0.9 });
     V.decal(c, { tex: 'ring', size: [ab.radius * 2, ab.radius * 2], life: dur, color: PAL.cyan, alpha: 0.6, pulse: 2 });
     V.decal(c, { tex: 'sigEngineer', size: [ab.radius * 1.6, ab.radius * 1.6], life: dur, color: PAL.cyan, alpha: 0.75, spin: 0.8, fadeIn: 0.15 });
-    for (let t = 0; t < dur; t += ab.durations.tick) V.later(t, () => { L.shock(V, c, PAL.white, ab.radius * 0.9, 0.35, 'bRingThin'); V.burst({ ...c, y: c.y + 1.2 }, { tex: 'bZap', n: 2, radius: ab.radius * 0.6, life: 0.16, size: [1.2, 1.8], color: PAL.cyan, rotSpeed: 0 }); });
-    V.emit(() => ({ x: c.x, y: c.y + 1.4, z: c.z }), { tex: 'star4', rate: 10, duration: dur, life: 0.2, size: [1.2, 0.1], color: PAL.white });
+    for (let t = 0; t < dur; t += ab.durations.tick) V.later(t, () => { L.shock(V, c, PAL.cyan, ab.radius * 0.9, 0.35, 'bRingThin'); V.burst({ ...c, y: c.y + 1.2 }, { tex: 'bZap', n: 1, radius: ab.radius * 0.6, life: 0.16, size: [0.9, 1.2], color: PAL.cyan, alpha: 0.6, rotSpeed: 0 }); });
+    V.emit(() => ({ x: c.x, y: c.y + 1.4, z: c.z }), { tex: 'star4', rate: 5, duration: dur, life: 0.2, size: [0.5, 0.1], color: PAL.cyan, alpha: 0.5 }); // was white 1.2 m at head height: blew heroes out to white
     if (V.scene && !ctx.showcase) { const n = fx.evo || fx.twin ? 2 : 1; for (let i = 0; i < n; i++) spawnTurret(V.scene, c.x + (n > 1 ? (i ? 1.3 : -1.3) : 0), c.y, c.z, dur); } // deployed Fan Turret model (Twin Turret Array = 2)
   },
   'kachi-engineer:W': (V, ctx, fx) => { // thermal paste 3s slow patch: dark ripple + rising wisps
@@ -178,7 +178,7 @@ export const ABILITY_FX = {
     V.emit(() => c, { tex: 'wisp', rate: 12, duration: dur, radius: r * 0.8, life: [0.9, 1.3], size: [0.9, 1.4], speed: 0.6, up: 1, color: PAL.cyan, alpha: 0.7, upright: true });
     // tube squeeze splat on landing + blueprint edge + snowflake motes (thermal = slow), readable at default zoom
     model3d(V, 'paste-syringe', (t) => ({ x: c.x, y: c.y + 0.4 + Math.max(0, 3 - t * 12), z: c.z }), 0.9, { scale: 1.4, spin: 6, tint: PAL.cyan }); // tube squeezed onto the patch
-    L.flash(V, { ...c, y: c.y + 0.5 }, PAL.ice, 3, 0.18); L.shock(V, c, PAL.white, r, 0.4);
+    L.flash(V, { ...c, y: c.y + 0.5 }, PAL.ice, 1.6, 0.18); L.shock(V, c, PAL.cyan, r, 0.4);
     V.burst({ ...c, y: c.y + 0.4 }, { tex: 'droplet', n: 16, life: [0.4, 0.7], size: [0.5, 0.3], speed: [3, 6], up: 0.7, acc: [0, -14, 0], color: PAL.ice });
     V.decal(c, { tex: 'sigEngineer', size: [r * 2.1, r * 2.1], life: dur, color: PAL.ice, alpha: 0.55, spin: -0.3, fadeIn: 0.2 });
     V.emit(() => c, { tex: 'snow', rate: 8, duration: dur, radius: r * 0.85, life: [0.8, 1.1], size: [0.5, 0.3], speed: 0.5, up: 1, color: PAL.white, rotSpeed: 1 });

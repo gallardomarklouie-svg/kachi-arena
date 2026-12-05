@@ -5,13 +5,13 @@
   {
    "name": "body",
    "glb": "models/props/env-webcam-body.glb",
-   "ready": false,
+   "ready": true,
    "motion": {}
   },
   {
    "name": "lens",
    "glb": "models/props/env-webcam-lens.glb",
-   "ready": false,
+   "ready": true,
    "motion": {
     "blink": 0.7
    },

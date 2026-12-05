@@ -5,7 +5,7 @@
   {
    "name": "base",
    "glb": "models/props/env-wafer-base.glb",
-   "ready": false,
+   "ready": true,
    "motion": {}
   },
   {
@@ -20,7 +20,7 @@
   {
    "name": "shard",
    "glb": "models/props/env-wafer-shard.glb",
-   "ready": false,
+   "ready": true,
    "motion": {
     "bob": [
      0.2,

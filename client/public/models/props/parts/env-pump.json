@@ -5,7 +5,7 @@
   {
    "name": "base",
    "glb": "models/props/env-pump-base.glb",
-   "ready": false,
+   "ready": true,
    "motion": {}
   },
   {

@@ -13,7 +13,8 @@
     0
    ],
    "height": 1.5,
-   "motion": {}
+   "motion": {},
+   "ready": true
   },
   {
    "name": "lights",
@@ -21,11 +22,12 @@
    "glb": "models/props/parked-car-lights.glb",
    "offset": [
     0,
-    0.75,
+    0.62,
     0
    ],
-   "height": 0.2,
-   "motion": {}
+   "height": 0.112,
+   "motion": {},
+   "ready": true
   }
  ]
 }

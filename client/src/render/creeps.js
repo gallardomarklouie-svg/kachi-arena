@@ -17,8 +17,14 @@ const isLegend = (k) => !!CREEPS[k]?.legendary || k === 'legend-penguin-fork';
 CREEPS.guardian ??= { id: 'guardian', name: GUARDIAN.name, size: 'boss', attackCd: GUARDIAN.attackCd, mesh: 'guardian' };
 export const GLB_KINDS = new Set(['guardian', 'overclock-dragon', 'firewall-colossus', 'ransomware-hydra', 'kernel-panic-avatar', 'botnet-queen',
   'zero-day-phantom', 'memory-leak-leviathan', 'blue-screen-titan', 'adware-overlord', 'spyware-stalker', 'rootkit-behemoth', 'bios-wraith',
-  'malware-mite', 'kernel-panic-elemental', 'trojan-knight', 'glitch-bug', 'popup-swarm', 'ransomware-brute', 'overheat-golem', 'firewall-sentinel', // small/common Tripo GLBs (owner 5 Dec: no procedural stand-ins)
-  ...Object.keys(CREEPS).filter((k) => CREEPS[k].legendary)]); // Legends of IT: GLBs pending (Tripo); placeholder until they load
+  'malware-mite', 'kernel-panic-elemental', 'trojan-knight', 'glitch-bug', 'popup-swarm', 'ransomware-brute', 'overheat-golem', 'firewall-sentinel']); // small/common Tripo GLBs (owner 5 Dec: no procedural stand-ins)
+// Legends of IT bodies (TRIPO-QUEUE L1-L6): models/creeps/legends-<boss>-body.glb, loaded ONLY when listed in
+// models/creeps/ready-legends.json (Tripo agent appends the GLB base name, e.g. "legends-penguin-sage-body"; no 404 probing).
+// Placeholder (legends.js) until then; floating decor parts stay attached to obj either way. Forked penguins reuse the sage body.
+const legendGlb = (k) => `legends-${(k === 'legend-penguin-fork' ? 'legend-penguin-sage' : k).slice(7)}-body`;
+let readyLegends = null;
+const legendReady = () => (readyLegends ??= fetch('/models/creeps/ready-legends.json').then((r) => (r.ok ? r.json() : [])).then((a) => new Set(Array.isArray(a) ? a : [])).catch(() => new Set()));
+const LEGEND_H = 4.0;
 const HEIGHT = { small: 0.9, medium: 1.5, big: 3.2, boss: 4.8 }; // owner 5 Dec: minions/mites stay small
 const KIND_H = { 'malware-mite': 0.55, 'glitch-bug': 1.1, 'popup-swarm': 1.6 }; // mite is a flat model: height 0.55 ~ 1.2 m footprint
 const FALLBACK_SCALE = { small: 1, medium: 1, big: 1.15, boss: 1.4 };
@@ -134,14 +140,17 @@ export function proceduralCreep(kind) {
 }
 
 const loader = new GLTFLoader();
+const forkMats = new Map();
+const forkMat = (m) => { if (!forkMats.has(m)) { const c = m.clone(); c.transparent = true; c.opacity = 0.65; c.userData.shared = true; forkMats.set(m, c); } return forkMats.get(m); };
 const cache = {};
 function loadCreep(kind) {
+  if (isLegend(kind)) { const n = legendGlb(kind); return (cache[n] ??= legendReady().then((r) => (r.has(n) || r.has(n + '.glb') ? new Promise((res) => loader.load(`/models/creeps/${n}.glb`, (g) => { markShared(g.scene); res(g); }, undefined, () => res(null))) : null))); }
   if (!GLB_KINDS.has(kind)) return Promise.resolve(null);
   return (cache[kind] ??= new Promise((res) => loader.load(`/models/creeps/${kind}.glb`, (g) => { markShared(g.scene); res(g); }, undefined, () => res(null))));
 }
 
 // Loading-time warm-up (render/quality.js prewarm): fetch every creep GLB before creeps spawn.
-export const preloadCreeps = () => Promise.all([...GLB_KINDS].map(loadCreep));
+export const preloadCreeps = () => Promise.all([...GLB_KINDS, ...Object.keys(CREEPS).filter((k) => CREEPS[k].legendary)].map(loadCreep)); // legends resolve null until ready
 
 // Builds the visual for one creep kind. Returns { obj, swap(promise) } where obj is a group
 // that later receives the GLB model (replacing the fallback) if one exists.
@@ -161,11 +170,12 @@ export class CreepVisual {
       const model = SkeletonUtils.clone(gltf.scene);
       const box = new THREE.Box3().setFromObject(model);
       const h = box.max.y - box.min.y || 1;
-      const H = kind === 'blue-screen-titan' ? 6.5 : (KIND_H[this.def.id] ?? HEIGHT[this.def.size] ?? 3);
+      const H = kind === 'blue-screen-titan' ? 6.5 : isLegend(kind) ? (kind === 'legend-penguin-fork' ? LEGEND_H * 0.7 : LEGEND_H) : (KIND_H[this.def.id] ?? HEIGHT[this.def.size] ?? 3);
       model.scale.setScalar(H / h);
       model.position.y = -box.min.y * (H / h);
       if (kind === 'popup-swarm') model.rotation.x = -Math.PI / 6; // tilt the window back ~30 deg so the top-down camera sees its face
       model.traverse((o) => { if (o.isMesh) { o.castShadow = true; if (o.material) o.material.envMapIntensity = 1.2; } });
+      if (kind === 'legend-penguin-fork') model.traverse((o) => { if (o.isMesh && o.material && !Array.isArray(o.material)) o.material = forkMat(o.material); }); // ghostly copy, cached (no per-spawn compile)
       const holder = new THREE.Group(); holder.add(model);
       const rim = rimLight(kind === 'overclock-dragon' || kind === 'ransomware-hydra' ? 0xff3d45 : 0x3fd6ff, 6, H * 2.5); // pooled (render/lightpool.js): no light-count shader recompiles
       rim.position.set(0, H * 0.6, H * 0.6); holder.add(rim);

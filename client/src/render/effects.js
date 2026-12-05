@@ -19,6 +19,11 @@ export class Effects {
   statuses(units, wards, myTeam) { this.auras.sync(units, wards, myTeam); }
   // Mapping table lives in ./vfx/recipes.js (docs/VFX-MAP.md); the old generic burst is the fallback.
   spawn(fx) {
+    // anti-stacking: the same fx kind within 1.5 m inside 0.35 s is dropped (per-tick DoT/zap fx stacked additive glow into white blobs over heroes)
+    const now = performance.now(), sk = String(fx.kind), rec = (this._recent ??= []);
+    while (rec.length && now - rec[0].t > 350) rec.shift();
+    if (Number.isFinite(fx.x) && rec.some((r) => r.k === sk && Math.abs(r.x - fx.x) < 1.5 && Math.abs(r.z - fx.z) < 1.5)) return;
+    if (Number.isFinite(fx.x)) rec.push({ t: now, k: sk, x: fx.x, z: fx.z });
     try { if (playFx(this.vfx, this.ctx, fx)) return; } catch (e) { console.warn('vfx', fx.kind, e); }
     const key = Object.keys(COLORS).find((k) => String(fx.kind).toLowerCase().includes(k));
     const color = COLORS[key] ?? 0xff4b5f;
@@ -63,7 +68,7 @@ export class Effects {
   pillar(x, z, color, w) { // vertical light column (heal / teleport / boss events)
     const m = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.5, w * 0.7, 8, 16, 1, true), new THREE.MeshBasicMaterial({ map: astraTex('beam-column'), color, transparent: true, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
     m.position.set(x, 4, z);
-    this.add(m, 0.8, (o, k) => { o.material.opacity = 0.7 * (1 - k); o.scale.x = o.scale.z = 1 - k * 0.6; });
+    this.add(m, 0.8, (o, k) => { o.material.opacity = 0.4 * (1 - k); o.scale.x = o.scale.z = 1 - k * 0.6; });
   }
   marker(x, z) {
     const ring = astraDecal('click-marker', 1.8, 0x3fd6ff); // Astra cursor-crosshair marker (render/astrafx.js)

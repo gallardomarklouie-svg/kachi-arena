@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+﻿import * as THREE from 'three';
 import { HEROES } from '@kachi/shared/src/heroes.js';
 import { boneOf, glowTint } from './vfx/recipes.js';
 import { Grand, tierOf } from './vfx/grand.js';
@@ -36,7 +36,7 @@ export const RECIPES = {
   },
   'kachi-engineer': {
     Q: R({ clip: 'attack', speed: 1.1, motion: 'crouch', vfx: ['drop-box-small', 'fan-swirl'], color: 0x3fd6ff, shake: 0.12, stop: 0, decal: { type: 'crack', r: 2, life: 7 } }),
-    W: R({ clip: 'attack', speed: 1.3, motion: 'throw', vfx: ['goo-splash'], color: 0xd8c8d0, shake: 0.06, stop: 0, decal: { type: 'paste', r: 3.5, life: 8 } }),
+    W: R({ clip: 'attack', speed: 1.3, motion: 'throw', vfx: ['goo-splash'], color: 0x8a7f86, shake: 0.06, stop: 0, decal: { type: 'paste', r: 3.5, life: 8 } }),
     E: R({ clip: 'idle', motion: 'lean', vfx: ['shield-pillar'], color: 0x2f5bd6, shake: 0, stop: 0 }),
     R: R({ clip: 'attack', speed: 0.8, motion: 'stomp', vfx: ['rack-drop', 'sparks'], color: 0x3fd6ff, shake: 0.7, stop: 90, decal: { type: 'crack', r: 7, life: 10 }, crater: 4, debris: 0x6b7280 }),
   },
@@ -612,7 +612,7 @@ export class Actions {
   takePool(pool) { let it = pool.find((p) => !p.busy); if (!it) it = pool.reduce((a, b) => (a.t / a.life > b.t / b.life ? a : b)); it.busy = true; it.t = 0; return it; }
   decal(type, x, z, r, life = 8) {
     const d = this.takePool(this.decals); d.life = life; d.m.material.map = tex(type); d.m.material.needsUpdate = true;
-    d.m.position.x = x; d.m.position.z = z; d.m.rotation.set(0, Math.random() * 7, 0); d.m.scale.set(r * 2, 1, r * 2); d.m.visible = true; d.m.material.opacity = 1;
+    d.m.position.x = x; d.m.position.z = z; d.m.rotation.set(0, Math.random() * 7, 0); d.m.scale.set(r * 2, 1, r * 2); d.m.visible = true; d.a0 = type === 'paste' ? 0.5 : 1; d.m.material.opacity = d.a0; // paste art is near-white and 7 m wide: full opacity hid units on it
   }
   decalLine(type, x0, z0, x1, z1, w, life = 8) {
     const d = this.takePool(this.decals); d.life = life; d.m.material.map = tex(type); d.m.material.needsUpdate = true;
@@ -625,7 +625,7 @@ export class Actions {
     for (let i = 0; i < d.n; i++) { a[i * 3] = x; a[i * 3 + 1] = 0.3; a[i * 3 + 2] = z; const an = Math.random() * 7, s = r * (0.5 + Math.random()); d.vel.set([Math.cos(an) * s, 5 + Math.random() * 6, Math.sin(an) * s], i * 3); }
     d.p.material.color.setHex(color); d.p.visible = true;
   }
-  // owner: screen was constantly shaking — only meaningful hits shake, softer, rate-limited, optional (localStorage kaShake='0' disables)
+  // owner: screen was constantly shaking â€” only meaningful hits shake, softer, rate-limited, optional (localStorage kaShake='0' disables)
   shake(a, x, z) {
     let off = false; try { off = localStorage.getItem('kaShake') === '0'; } catch {}
     if (off || a < 0.25) return;
@@ -634,7 +634,7 @@ export class Actions {
     this.shakeAmp = Math.max(this.shakeAmp, Math.min(a * 0.45, 0.6)); this.shakeT = 0.25;
   }
 
-  // returns the time scale for this frame (hit-stop) — call before units.sync
+  // returns the time scale for this frame (hit-stop) â€” call before units.sync
   update(rawDt) {
     this.time += rawDt;
     let scale = 1; if (this.stopT > 0) { this.stopT -= rawDt; scale = 0.08; }
@@ -651,7 +651,7 @@ export class Actions {
       if (k >= 1) { this.scene.remove(e.obj); e.obj.traverse((o) => { if (o.geometry !== TRAIL_GEO && !o.geometry?.userData.shared) o.geometry?.dispose(); if (o.material?.userData?.shared) return; if (o.material?.map?.userData?.own) o.material.map.dispose(); o.material?.dispose(); }); return false; }
       e.step(e.obj, k, dt, e.t); return true;
     });
-    for (const d of this.decals) if (d.busy) { d.t += rawDt; const k = d.t / d.life; if (k >= 1) { d.busy = false; d.m.visible = false; } else d.m.material.opacity = k > 0.6 ? (1 - k) / 0.4 : 1; }
+    for (const d of this.decals) if (d.busy) { d.t += rawDt; const k = d.t / d.life; if (k >= 1) { d.busy = false; d.m.visible = false; } else d.m.material.opacity = (d.a0 ?? 1) * (k > 0.6 ? (1 - k) / 0.4 : 1); }
     for (const c of this.craters) if (c.busy) { c.t += rawDt; const k = c.t / c.life; if (k >= 1) { c.busy = false; c.g.visible = false; } else { const o = k > 0.6 ? (1 - k) / 0.4 : 1; c.rim.material.opacity = o; c.pit.material.opacity = 0.85 * o; c.g.position.y = -0.1 * k; } }
     for (const d of this.debris) if (d.busy) {
       d.t += dt; const a = d.p.geometry.attributes.position.array;
