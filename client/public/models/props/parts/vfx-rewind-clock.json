@@ -11,9 +11,10 @@
     0,
     0
    ],
-   "height": 2.0,
+   "height": 2,
    "motion": {},
-   "ready": false
+   "ready": true,
+   "pivot": "center"
   },
   {
    "name": "hour-hand",
@@ -26,7 +27,12 @@
    ],
    "height": 0.5,
    "motion": {},
-   "ready": false
+   "ready": true,
+   "rot": [
+    0,
+    0,
+    1.5708
+   ]
   },
   {
    "name": "minute-hand",
@@ -39,7 +45,12 @@
    ],
    "height": 0.8,
    "motion": {},
-   "ready": false
+   "ready": true,
+   "rot": [
+    0,
+    0,
+    1.5708
+   ]
   }
  ]
 }

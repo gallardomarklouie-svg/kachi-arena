@@ -21,12 +21,17 @@
    "glb": "models/props/vfx-overclocker-vent-fan.glb",
    "offset": [
     0,
-    0.75,
+    0.6,
     0
    ],
    "height": 0.15,
    "motion": {},
-   "ready": false
+   "ready": true,
+   "rot": [
+    -1.5708,
+    0,
+    0
+   ]
   }
  ]
 }
